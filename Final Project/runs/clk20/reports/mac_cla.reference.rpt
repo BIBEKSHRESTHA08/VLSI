@@ -1,0 +1,121 @@
+ 
+****************************************
+Report : reference
+Design : mac_cla
+Version: X-2025.06-SP1
+Date   : Mon Nov 23 21:11:47 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+mac_top_TYPE2                 12753.100721       1  12753.100721  h, n
+-----------------------------------------------------------------------------
+Total 1 references                                  12753.100721
+
+****************************************
+Design: mac_top_TYPE2 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1             saed90nm_typ_ht
+                                  7.372800      34    250.675196  
+AO22X1             saed90nm_typ_ht
+                                 11.980800      32    383.385590  
+DFFX1              saed90nm_typ_ht
+                                 24.883200      66   1642.291180  n
+INVX0              saed90nm_typ_ht
+                                  5.529600       1      5.529600  
+NBUFFX2            saed90nm_typ_ht
+                                  5.529600       8     44.236801  
+NOR3X0             saed90nm_typ_ht
+                                  8.294400       2     16.588800  
+cla32                          1961.164825       1   1961.164825  h
+mac_top_TYPE2_DW_mult_uns_0    8449.228729       1   8449.228729  h
+-----------------------------------------------------------------------------
+Total 8 references                                  12753.100721
+
+****************************************
+Design: cla32 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+cla_0                           980.582413       1    980.582413  h
+cla_1                           980.582413       1    980.582413  h
+-----------------------------------------------------------------------------
+Total 2 references                                   1961.164825
+
+****************************************
+Design: cla_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO21X1             saed90nm_typ_ht
+                                 10.137600      16    162.201599  
+INVX0              saed90nm_typ_ht
+                                  5.529600      24    132.710403  
+NAND2X1            saed90nm_typ_ht
+                                  5.529600      16     88.473602  
+NOR4X0             saed90nm_typ_ht
+                                  9.216000       4     36.863998  
+OA21X1             saed90nm_typ_ht
+                                  9.216000       8     73.727997  
+OAI21X1            saed90nm_typ_ht
+                                 11.059200       4     44.236801  
+XNOR2X1            saed90nm_typ_ht
+                                 13.824000      20    276.480007  
+XOR2X1             saed90nm_typ_ht
+                                 13.824000      12    165.888004  
+-----------------------------------------------------------------------------
+Total 8 references                                    980.582413
+
+****************************************
+Design: cla_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO21X1             saed90nm_typ_ht
+                                 10.137600      16    162.201599  
+INVX0              saed90nm_typ_ht
+                                  5.529600      24    132.710403  
+NAND2X1            saed90nm_typ_ht
+                                  5.529600      16     88.473602  
+NOR4X0             saed90nm_typ_ht
+                                  9.216000       4     36.863998  
+OA21X1             saed90nm_typ_ht
+                                  9.216000       8     73.727997  
+OAI21X1            saed90nm_typ_ht
+                                 11.059200       4     44.236801  
+XNOR2X1            saed90nm_typ_ht
+                                 13.824000      20    276.480007  
+XOR2X1             saed90nm_typ_ht
+                                 13.824000      12    165.888004  
+-----------------------------------------------------------------------------
+Total 8 references                                    980.582413
+
+****************************************
+Design: mac_top_TYPE2_DW_mult_uns_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+FADDX1             saed90nm_typ_ht
+                                 29.491199     224   6606.028687  r
+HADDX1             saed90nm_typ_ht
+                                 15.667200      16    250.675201  r
+INVX0              saed90nm_typ_ht
+                                  5.529600      32    176.947205  
+NOR2X0             saed90nm_typ_ht
+                                  5.529600     256   1415.577637  
+-----------------------------------------------------------------------------
+Total 4 references                                   8449.228729
+1

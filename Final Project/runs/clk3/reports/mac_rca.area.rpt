@@ -1,0 +1,47 @@
+ 
+****************************************
+Report : area
+Design : mac_rca
+Version: X-2025.06-SP1
+Date   : Tue Nov 24 02:14:53 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db)
+
+Number of ports:                          298
+Number of nets:                          2515
+Number of cells:                         2200
+Number of combinational cells:           2128
+Number of sequential cells:                66
+Number of macros/black boxes:               0
+Number of buf/inv:                        353
+Number of references:                       1
+
+Combinational area:              18660.557033
+Buf/Inv area:                     2529.792046
+Noncombinational area:            1658.879982
+Macro/Black Box area:                0.000000
+Net Interconnect area:             939.269676
+
+Total cell area:                 20319.437015
+Total area:                      21258.706691
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------
+mac_rca                           20319.4370    100.0      0.0000     0.0000  0.0000  mac_rca
+u_mac                             20319.4370    100.0    692.1216  1658.8800  0.0000  mac_top_TYPE1
+u_mac/g_rca.u_add                  2875.3920     14.2   2875.3920     0.0000  0.0000  rca_N32
+u_mac/mult_30                     15093.0434     74.3  15093.0434     0.0000  0.0000  mac_top_TYPE1_DW_mult_uns_1
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------
+Total                                                  18660.5570  1658.8800  0.0000
+
+1

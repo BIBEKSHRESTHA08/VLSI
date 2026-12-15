@@ -1,0 +1,96 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version X-2025.06-SP1 for linux64 - Jul 15, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Initializing gui preferences from file  /home/bs0207/.synopsys_dc_gui/preferences.tcl
+Current time:       Sat Nov 28 16:38:18 2026
+Hostname:           blackhawk24.ece.uah.edu
+CPU Model:          Intel(R) Xeon(R) Gold 6444Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 46080 KB : Freq = 3.90 GHz
+OS:                 Linux 5.14.0-687.34.1.el9_8.x86_64
+RAM:                250 GB (Free  40 GB)
+Swap:                31 GB (Free   3 GB)
+Work Filesystem:    /home mounted to /dev/mapper/h2-h2
+Tmp Filesystem:     / mounted to /dev/mapper/rhel-root
+Work Disk:          10727 GB (Free 4360 GB)
+Tmp Disk:           660 GB (Free 555 GB)
+
+CPU Load: 512%, Ram Free: 40 GB, Swap Free: 3 GB, Work Disk Free: 4360 GB, Tmp Disk Free: 555 GB
+set TOP $env(TOP)
+mac_cla
+# library setup
+set LIB /h2/milenka/snps_design_flow_tutorial/dc/ref/models
+/h2/milenka/snps_design_flow_tutorial/dc/ref/models
+set search_path "$search_path . $LIB"
+. /apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn /apps/synopsys2025/syn/X-2025.06-SP1/dw/syn_ver /apps/synopsys2025/syn/X-2025.06-SP1/dw/sim_ver . /h2/milenka/snps_design_flow_tutorial/dc/ref/models
+set target_library saed90nm_typ_ht.db
+saed90nm_typ_ht.db
+set link_library "* $target_library dw_foundation.sldb"
+* saed90nm_typ_ht.db dw_foundation.sldb
+# open the design 
+read_ddc output/$TOP.ddc
+Loading db file '/h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db'
+Loading db file '/apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/dw_foundation.sldb'
+Loading db file '/apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/gtech.db'
+Loading db file '/apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'saed90nm_typ_ht'
+  Loading link library 'gtech'
+Reading ddc file '/home/bs0207/vlsi_project/runs/clk3/output/mac_cla.ddc'.
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Loaded 6 designs.
+Current design is 'mac_cla'.
+mac_cla mac_top_TYPE2 cla32 cla_0 cla_1 mac_top_TYPE2_DW_mult_uns_1
+current_design $TOP
+Current design is 'mac_cla'.
+{mac_cla}
+link
+
+  Linking design 'mac_cla'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (6 designs)               /home/bs0207/vlsi_project/runs/clk3/output/mac_cla.ddc, etc
+  saed90nm_typ_ht (library)   /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db
+  dw_foundation.sldb (library) /apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/dw_foundation.sldb
+
+Information: Summary of messages issued during linking: (LINK-1806)
+No messages were issued during linking.
+1
+# from the acc registers, through the adder, back to the acc registers
+report_timing -from [get_pins u_mac/acc_reg_*/CLK] -to [get_pins u_mac/acc_reg_*/D] > reports/$TOP.adder_path.rpt
+exit
+
+Memory usage for this session 135 Mbytes.
+Memory usage for this session including child processes 135 Mbytes.
+CPU usage for this session 2 seconds ( 0.00 hours ).
+Elapsed time for this session 2 seconds ( 0.00 hours ).
+
+Thank you...

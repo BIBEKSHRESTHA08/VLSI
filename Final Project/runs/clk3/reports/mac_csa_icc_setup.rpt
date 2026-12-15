@@ -1,0 +1,101 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mac_csa
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:18:13 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 125/125/125
+
+Information: Percent of Arnoldi-based delays =  7.11%
+
+  Startpoint: u_mac/b_r_reg_11_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/acc_reg_30_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.01       0.01
+  u_mac/b_r_reg_11_/CLK (DFFX1)                           0.00       0.01 r
+  u_mac/b_r_reg_11_/QN (DFFX1)                            0.27       0.28 r
+  u_mac/U98/ZN (INVX4)                                    0.06 &     0.34 f
+  u_mac/g_csa_u_pp/b[11] (pp_gen)                         0.00       0.34 f
+  u_mac/g_csa_u_pp/U19/ZN (INVX8)                         0.06 @     0.40 r
+  u_mac/g_csa_u_pp/U223/QN (NOR2X1)                       0.07 @     0.47 f
+  u_mac/g_csa_u_pp/pp[185] (pp_gen)                       0.00       0.47 f
+  u_mac/g_csa_u_red/pp[185] (mac_red_csa)                 0.00       0.47 f
+  u_mac/g_csa_u_red/g_l1_3__u/z[20] (csa32_12)            0.00       0.47 f
+  u_mac/g_csa_u_red/g_l1_3__u/U134/Q (XOR2X1)             0.14 &     0.61 f
+  u_mac/g_csa_u_red/g_l1_3__u/U135/Q (XOR2X1)             0.15 &     0.76 f
+  u_mac/g_csa_u_red/g_l1_3__u/s[20] (csa32_12)            0.00       0.76 f
+  u_mac/g_csa_u_red/g_l2_2__u/x[20] (csa32_8)             0.00       0.76 f
+  u_mac/g_csa_u_red/g_l2_2__u/U16/Q (OR2X1)               0.09 &     0.85 f
+  u_mac/g_csa_u_red/g_l2_2__u/U34/Q (AO22X1)              0.18 &     1.04 f
+  u_mac/g_csa_u_red/g_l2_2__u/c[21] (csa32_8)             0.00       1.04 f
+  u_mac/g_csa_u_red/g_l3_1__u/z[21] (csa32_5)             0.00       1.04 f
+  u_mac/g_csa_u_red/g_l3_1__u/U100/ZN (INVX1)             0.05 &     1.09 r
+  u_mac/g_csa_u_red/g_l3_1__u/U96/QN (NAND3X0)            0.05 &     1.14 f
+  u_mac/g_csa_u_red/g_l3_1__u/U99/QN (NAND4X0)            0.12 &     1.26 r
+  u_mac/g_csa_u_red/g_l3_1__u/s[21] (csa32_5)             0.00       1.26 r
+  u_mac/g_csa_u_red/g_l4_0__u/z[21] (csa32_4)             0.00       1.26 r
+  u_mac/g_csa_u_red/g_l4_0__u/U191/ZN (INVX0)             0.07 &     1.34 f
+  u_mac/g_csa_u_red/g_l4_0__u/U190/QN (NAND2X2)           0.06 &     1.39 r
+  u_mac/g_csa_u_red/g_l4_0__u/U68/QN (NAND2X4)            0.05 &     1.44 f
+  u_mac/g_csa_u_red/g_l4_0__u/s[21] (csa32_4)             0.00       1.44 f
+  u_mac/g_csa_u_red/u_l5/x[21] (csa32_2)                  0.00       1.44 f
+  u_mac/g_csa_u_red/u_l5/U41/Q (XOR2X1)                   0.15 &     1.59 f
+  u_mac/g_csa_u_red/u_l5/U64/Q (AO22X1)                   0.16 &     1.75 f
+  u_mac/g_csa_u_red/u_l5/c[22] (csa32_2)                  0.00       1.75 f
+  u_mac/g_csa_u_red/u_l6/y[22] (csa32_1)                  0.00       1.75 f
+  u_mac/g_csa_u_red/u_l6/U48/Q (XOR2X1)                   0.14 &     1.89 f
+  u_mac/g_csa_u_red/u_l6/U77/Q (AO22X1)                   0.16 &     2.06 f
+  u_mac/g_csa_u_red/u_l6/c[23] (csa32_1)                  0.00       2.06 f
+  u_mac/g_csa_u_red/u_cla/b[23] (cla32)                   0.00       2.06 f
+  u_mac/g_csa_u_red/u_cla/u_hi/b[7] (cla_1)               0.00       2.06 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U363/Q (XOR2X1)            0.15 &     2.21 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U355/ZN (INVX1)            0.05 &     2.26 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U32/QN (NOR2X0)            0.05 &     2.31 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U33/Q (OR2X1)              0.11 &     2.42 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U338/QN (NAND2X1)          0.05 &     2.48 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U341/QN (NAND3X0)          0.06 &     2.54 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U123/ZN (INVX1)            0.06 &     2.59 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U114/QN (NAND2X1)          0.04 &     2.64 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U108/QN (NAND3X0)          0.09 &     2.72 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U90/QN (NAND2X2)           0.06 &     2.78 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U314/ZN (INVX2)            0.03 &     2.81 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U310/QN (NAND2X2)          0.03 &     2.85 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U312/QN (NAND2X2)          0.04 &     2.88 r
+  u_mac/g_csa_u_red/u_cla/u_hi/sum[14] (cla_1)            0.00       2.88 r
+  u_mac/g_csa_u_red/u_cla/sum[30] (cla32)                 0.00       2.88 r
+  u_mac/g_csa_u_red/acc_next[30] (mac_red_csa)            0.00       2.88 r
+  u_mac/U79/Q (AO22X1)                                    0.11 &     2.99 r
+  u_mac/acc_reg_30_/D (DFFX1)                             0.00 &     2.99 r
+  data arrival time                                                  2.99
+
+  clock clk (rise edge)                                   3.00       3.00
+  clock network delay (propagated)                        0.01       3.01
+  u_mac/acc_reg_30_/CLK (DFFX1)                           0.00       3.01 r
+  library setup time                                     -0.11       2.90
+  data required time                                                 2.90
+  --------------------------------------------------------------------------
+  data required time                                                 2.90
+  data arrival time                                                 -2.99
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.09
+
+
+1

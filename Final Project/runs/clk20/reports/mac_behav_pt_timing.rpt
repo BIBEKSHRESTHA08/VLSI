@@ -1,0 +1,78 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-max_paths 1
+	-sort_by slack
+Design : mac_behav
+Version: X-2025.06
+Date   : Tue Nov 24 01:52:58 2026
+****************************************
+
+
+  Startpoint: u_mac/a_r_reg_2_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/acc_reg_31_
+               (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.01       0.01
+  u_mac/a_r_reg_2_/CLK (DFFX1)                            0.00       0.01 r
+  u_mac/a_r_reg_2_/Q (DFFX1)                              0.30 &     0.31 f
+  u_mac/mult_26/U550/ZN (INVX0)                           0.40 &     0.71 r
+  u_mac/mult_26/U597/QN (NOR2X0)                          0.15 &     0.86 f
+  u_mac/mult_26/U240/SO (HADDX1)                          0.18 &     1.04 r
+  u_mac/mult_26/U239/S (FADDX1)                           0.22 &     1.26 f
+  u_mac/mult_26/U29/CO (FADDX1)                           0.19 &     1.45 f
+  u_mac/mult_26/U28/CO (FADDX1)                           0.18 &     1.63 f
+  u_mac/mult_26/U27/CO (FADDX1)                           0.18 &     1.81 f
+  u_mac/mult_26/U26/CO (FADDX1)                           0.18 &     1.99 f
+  u_mac/mult_26/U25/CO (FADDX1)                           0.18 &     2.17 f
+  u_mac/mult_26/U24/CO (FADDX1)                           0.18 &     2.35 f
+  u_mac/mult_26/U23/CO (FADDX1)                           0.18 &     2.53 f
+  u_mac/mult_26/U22/CO (FADDX1)                           0.18 &     2.71 f
+  u_mac/mult_26/U21/CO (FADDX1)                           0.18 &     2.89 f
+  u_mac/mult_26/U20/CO (FADDX1)                           0.18 &     3.08 f
+  u_mac/mult_26/U19/CO (FADDX1)                           0.19 &     3.26 f
+  u_mac/mult_26/U18/CO (FADDX1)                           0.18 &     3.44 f
+  u_mac/mult_26/U17/CO (FADDX1)                           0.18 &     3.63 f
+  u_mac/mult_26/U16/S (FADDX1)                            0.24 &     3.87 f
+  u_mac/add_26/U1_16/CO (FADDX1)                          0.24 &     4.12 f
+  u_mac/add_26/U1_17/CO (FADDX1)                          0.20 &     4.31 f
+  u_mac/add_26/U1_18/CO (FADDX1)                          0.18 &     4.49 f
+  u_mac/add_26/U1_19/CO (FADDX1)                          0.18 &     4.67 f
+  u_mac/add_26/U1_20/CO (FADDX1)                          0.18 &     4.85 f
+  u_mac/add_26/U1_21/CO (FADDX1)                          0.18 &     5.03 f
+  u_mac/add_26/U1_22/CO (FADDX1)                          0.18 &     5.22 f
+  u_mac/add_26/U1_23/CO (FADDX1)                          0.18 &     5.40 f
+  u_mac/add_26/U1_24/CO (FADDX1)                          0.19 &     5.59 f
+  u_mac/add_26/U1_25/CO (FADDX1)                          0.18 &     5.77 f
+  u_mac/add_26/U1_26/CO (FADDX1)                          0.18 &     5.95 f
+  u_mac/add_26/U1_27/CO (FADDX1)                          0.18 &     6.13 f
+  u_mac/add_26/U1_28/CO (FADDX1)                          0.18 &     6.31 f
+  u_mac/add_26/U1_29/CO (FADDX1)                          0.18 &     6.49 f
+  u_mac/add_26/U1_30/CO (FADDX1)                          0.18 &     6.67 f
+  u_mac/add_26/U1_31/S (FADDX1)                           0.18 &     6.85 f
+  u_mac/U35/Q (AO22X1)                                    0.12 &     6.97 f
+  u_mac/acc_reg_31_/D (DFFX1)                             0.00 &     6.97 f
+  data arrival time                                                  6.97
+
+  clock clk (rise edge)                                  10.00      10.00
+  clock network delay (propagated)                        0.01      10.01
+  u_mac/acc_reg_31_/CLK (DFFX1)                                     10.01 r
+  clock reconvergence pessimism                           0.00      10.01
+  library setup time                                     -0.07       9.93
+  data required time                                                 9.93
+  ------------------------------------------------------------------------------
+  data required time                                                 9.93
+  data arrival time                                                 -6.97
+  ------------------------------------------------------------------------------
+  slack (MET)                                                        2.96
+
+
+1

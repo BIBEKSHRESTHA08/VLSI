@@ -1,0 +1,49 @@
+ 
+****************************************
+Report : area
+Design : mac_cla
+Version: X-2025.06-SP1
+Date   : Mon Nov 23 21:11:47 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db)
+
+Number of ports:                          398
+Number of nets:                          1485
+Number of cells:                          885
+Number of combinational cells:            813
+Number of sequential cells:                66
+Number of macros/black boxes:               0
+Number of buf/inv:                         89
+Number of references:                       1
+
+Combinational area:              11110.809542
+Buf/Inv area:                      492.134413
+Noncombinational area:            1642.291180
+Macro/Black Box area:                0.000000
+Net Interconnect area:             538.132706
+
+Total cell area:                 12753.100721
+Total area:                      13291.233427
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------
+mac_cla                           12753.1007    100.0      0.0000     0.0000  0.0000  mac_cla
+u_mac                             12753.1007    100.0    700.4160  1642.2912  0.0000  mac_top_TYPE2
+u_mac/g_cla.u_add                  1961.1648     15.4      0.0000     0.0000  0.0000  cla32
+u_mac/g_cla.u_add/u_hi              980.5824      7.7    980.5824     0.0000  0.0000  cla_1
+u_mac/g_cla.u_add/u_lo              980.5824      7.7    980.5824     0.0000  0.0000  cla_0
+u_mac/mult_35                      8449.2287     66.3   8449.2287     0.0000  0.0000  mac_top_TYPE2_DW_mult_uns_0
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------
+Total                                                  11110.8095  1642.2912  0.0000
+
+1

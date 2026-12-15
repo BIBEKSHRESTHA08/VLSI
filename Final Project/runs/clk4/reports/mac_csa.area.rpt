@@ -1,0 +1,65 @@
+ 
+****************************************
+Report : area
+Design : mac_csa
+Version: X-2025.06-SP1
+Date   : Tue Nov 24 01:56:40 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db)
+
+Number of ports:                         3342
+Number of nets:                          5597
+Number of cells:                         2323
+Number of combinational cells:           2217
+Number of sequential cells:                66
+Number of macros/black boxes:               0
+Number of buf/inv:                        221
+Number of references:                       1
+
+Combinational area:              25431.552264
+Buf/Inv area:                     1954.713627
+Noncombinational area:            1658.879982
+Macro/Black Box area:                0.000000
+Net Interconnect area:            1765.294822
+
+Total cell area:                 27090.432246
+Total area:                      28855.727068
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  -------------
+mac_csa                           27090.4322    100.0      0.0000     0.0000  0.0000  mac_csa
+u_mac                             27090.4322    100.0    692.1216  1658.8800  0.0000  mac_top_TYPE3
+u_mac/g_csa.u_pp                   2167.6033      8.0   2167.6033     0.0000  0.0000  pp_gen
+u_mac/g_csa.u_red                 22571.8274     83.3      0.0000     0.0000  0.0000  mac_red_csa
+u_mac/g_csa.u_red/g_l1[0].u        1336.3200      4.9   1336.3200     0.0000  0.0000  csa32_0
+u_mac/g_csa.u_red/g_l1[1].u        1271.8080      4.7   1271.8080     0.0000  0.0000  csa32_14
+u_mac/g_csa.u_red/g_l1[2].u        1289.3184      4.8   1289.3184     0.0000  0.0000  csa32_13
+u_mac/g_csa.u_red/g_l1[3].u        1257.9840      4.6   1257.9840     0.0000  0.0000  csa32_12
+u_mac/g_csa.u_red/g_l1[4].u        1256.1408      4.6   1256.1408     0.0000  0.0000  csa32_11
+u_mac/g_csa.u_red/g_l2[0].u        1324.3392      4.9   1324.3392     0.0000  0.0000  csa32_10
+u_mac/g_csa.u_red/g_l2[1].u        1257.9840      4.6   1257.9840     0.0000  0.0000  csa32_9
+u_mac/g_csa.u_red/g_l2[2].u        1287.4752      4.8   1287.4752     0.0000  0.0000  csa32_8
+u_mac/g_csa.u_red/g_l2[3].u        1256.1408      4.6   1256.1408     0.0000  0.0000  csa32_7
+u_mac/g_csa.u_red/g_l3[0].u        1354.7520      5.0   1354.7520     0.0000  0.0000  csa32_6
+u_mac/g_csa.u_red/g_l3[1].u        1257.0624      4.6   1257.0624     0.0000  0.0000  csa32_5
+u_mac/g_csa.u_red/g_l4[0].u        1324.3392      4.9   1324.3392     0.0000  0.0000  csa32_4
+u_mac/g_csa.u_red/g_l4[1].u        1256.1408      4.6   1256.1408     0.0000  0.0000  csa32_3
+u_mac/g_csa.u_red/u_cla            3217.3056     11.9      0.0000     0.0000  0.0000  cla32
+u_mac/g_csa.u_red/u_cla/u_hi       1646.8992      6.1   1646.8992     0.0000  0.0000  cla_1
+u_mac/g_csa.u_red/u_cla/u_lo       1570.4064      5.8   1570.4064     0.0000  0.0000  cla_0
+u_mac/g_csa.u_red/u_l5             1298.5344      4.8   1298.5344     0.0000  0.0000  csa32_2
+u_mac/g_csa.u_red/u_l6             1326.1824      4.9   1326.1824     0.0000  0.0000  csa32_1
+--------------------------------  ----------  -------  ----------  ---------  ------  -------------
+Total                                                  25431.5523  1658.8800  0.0000
+
+1

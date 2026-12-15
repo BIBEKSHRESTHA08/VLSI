@@ -1,0 +1,104 @@
+ 
+****************************************
+Report : reference
+Design : mac_csa
+Version: X-2025.06-SP1
+Date   : Tue Nov 24 01:56:41 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1             saed90nm_typ_ht
+                                  7.372800      62    457.113592  
+AND2X2             saed90nm_typ_ht
+                                  8.294400       4     33.177601  
+AND2X4             saed90nm_typ_ht
+                                 11.059200      26    287.539207  
+AND3X1             saed90nm_typ_ht
+                                  8.294400       3     24.883201  
+AND4X1             saed90nm_typ_ht
+                                 10.137600       2     20.275200  
+AO21X1             saed90nm_typ_ht
+                                 10.137600       8     81.100800  
+AO22X1             saed90nm_typ_ht
+                                 11.980800     458   5487.206251  
+AO22X2             saed90nm_typ_ht
+                                 12.902400      45    580.608001  
+AO221X1            saed90nm_typ_ht
+                                 12.902400       1     12.902400  
+AO222X1            saed90nm_typ_ht
+                                 14.745600       4     58.982399  
+AOI21X1            saed90nm_typ_ht
+                                 11.980800       4     47.923199  
+AOI22X1            saed90nm_typ_ht
+                                 12.902400       2     25.804800  
+DELLN1X2           saed90nm_typ_ht
+                                 14.745600       8    117.964798  
+DELLN2X2           saed90nm_typ_ht
+                                 15.667200       8    125.337601  
+DFFSSRX1           saed90nm_typ_ht
+                                 33.177601       2     66.355202  n
+DFFX1              saed90nm_typ_ht
+                                 24.883200      64   1592.524780  n
+IBUFFX4            saed90nm_typ_ht
+                                 12.902400      11    141.926400  
+IBUFFX16           saed90nm_typ_ht
+                                 31.334400      19    595.353603  
+INVX0              saed90nm_typ_ht
+                                  5.529600     144    796.262421  
+INVX1              saed90nm_typ_ht
+                                  6.451200       2     12.902400  
+NAND2X0            saed90nm_typ_ht
+                                  5.529600      62    342.835209  
+NAND2X1            saed90nm_typ_ht
+                                  5.529600      16     88.473602  
+NAND3X0            saed90nm_typ_ht
+                                  7.372800       5     36.863999  
+NAND4X0            saed90nm_typ_ht
+                                  8.294400       1      8.294400  
+NBUFFX2            saed90nm_typ_ht
+                                  5.529600      28    154.828804  
+NBUFFX4            saed90nm_typ_ht
+                                 10.137600       1     10.137600  
+NOR2X0             saed90nm_typ_ht
+                                  5.529600     245   1354.752035  
+NOR3X0             saed90nm_typ_ht
+                                  8.294400       2     16.588800  
+OA21X1             saed90nm_typ_ht
+                                  9.216000      15    138.239994  
+OAI21X1            saed90nm_typ_ht
+                                 11.059200       1     11.059200  
+OR2X1              saed90nm_typ_ht
+                                  7.372800      54    398.131193  
+OR2X4              saed90nm_typ_ht
+                                 11.980800       6     71.884798  
+OR3X1              saed90nm_typ_ht
+                                  9.216000       1      9.216000  
+XNOR2X1            saed90nm_typ_ht
+                                 13.824000      26    359.424009  
+XNOR2X2            saed90nm_typ_ht
+                                 15.667200       3     47.001600  
+XNOR3X1            saed90nm_typ_ht
+                                 22.118401       3     66.355202  
+XOR2X1             saed90nm_typ_ht
+                                 13.824000     880  12165.120316  
+XOR2X2             saed90nm_typ_ht
+                                 15.667200       3     47.001600  
+XOR3X1             saed90nm_typ_ht
+                                 22.118401      52   1150.156830  
+XOR3X2             saed90nm_typ_ht
+                                 23.961599       2     47.923199  
+-----------------------------------------------------------------------------
+Total 40 references                                 27090.432246
+1

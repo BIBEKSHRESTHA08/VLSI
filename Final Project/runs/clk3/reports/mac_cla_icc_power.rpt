@@ -1,0 +1,67 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : mac_cla
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:17:00 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/icc/ref/models/saed90nm_typ_ht.db)
+
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+mac_cla                35000             saed90nm_typ_ht
+mac_top_TYPE2          35000             saed90nm_typ_ht
+mac_top_TYPE2_DW_mult_uns_1
+                       16000             saed90nm_typ_ht
+cla32                  8000              saed90nm_typ_ht
+cla_1                  8000              saed90nm_typ_ht
+cla_0                  8000              saed90nm_typ_ht
+
+
+Global Operating Voltage = 1.2  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =   1.6648 mW   (64%)
+  Net Switching Power  = 951.0742 uW   (36%)
+                         ---------
+Total Dynamic Power    =   2.6159 mW  (100%)
+
+Cell Leakage Power     = 614.9389 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network     38.6663            0.0000            0.0000           38.6663  (   1.20%)  i
+register       -1.6852e+01           27.0150        3.2896e+07           43.0583 (   1.33%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  1.6430e+03          924.0595        5.8204e+08        3.1491e+03  (  97.47%)
+--------------------------------------------------------------------------------------------------
+Total          1.6648e+03 uW       951.0745 uW     6.1494e+08 pW     3.2308e+03 uW
+1

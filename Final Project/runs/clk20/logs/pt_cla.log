@@ -1,0 +1,103 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+                 Version X-2025.06 for linux64 - May 29, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+# pt.tcl - PrimeTime timing + power of the routed design, with real switching from the VCD
+#   run:  TOP=mac_rca pt_shell -f syn/pt.tcl
+set TOP $env(TOP)
+mac_cla
+set LIB /h2/milenka/snps_design_flow_tutorial/dc/ref/models
+/h2/milenka/snps_design_flow_tutorial/dc/ref/models
+set search_path ". $LIB"
+. /h2/milenka/snps_design_flow_tutorial/dc/ref/models
+set link_path   "* saed90nm_typ_ht.db"
+* saed90nm_typ_ht.db
+set power_enable_analysis true
+Information: Checked out license 'PrimePower' (PT-019)
+true
+set power_analysis_mode   averaged
+averaged
+# routed netlist + real wire parasitics
+read_verilog output/${TOP}_route.v
+1
+current_design $TOP
+Information: current_design won't return any data before link (DES-071)
+link_design
+Loading db file '/h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db'
+Loading verilog file '/home/bs0207/vlsi_project/output/mac_cla_route.v'
+Linking design mac_cla...
+Removed 4329 unconnected cells and blackboxes.
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 208 (92.86%) library cells are unused in library saed90nm_typ_ht..... (LNK-045)
+Information: total 208 library cells are unused (LNK-046)
+Design 'mac_cla' was successfully linked.
+Information: There are 939 leaf cells, ports, hiers and 1473 nets in the design (LNK-047)
+1
+read_parasitics -format SPEF output/${TOP}_route.spef.max
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: read_parasitics command is executed in background
+1
+# same 10 ns clock as the testbench
+create_clock -period 10 [get_ports clk]
+1
+set_propagated_clock [all_clocks]
+1
+set_input_delay  0 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+1
+set_output_delay 0 -clock clk [all_outputs]
+1
+# real switching activity from the post-layout simulation
+read_vcd -strip_path mac_tb/dut sim/${TOP}.vcd
+Information: Reading file mac_cla.vcd to annotate toggle rates on the design...
+Information: Reading vcd file '/home/bs0207/vlsi_project/sim/mac_cla.vcd'
+Information: Simulation Start Time : 0.000000 ns, Simulation End Time : 200240.000000 ns, Total Simulation Time : 200240.000000 ns
+
+======================================================================
+Summary:
+Total number of nets = 1146
+Number of annotated nets = 1146 (100.00%)
+Total number of leaf cells = 865
+Number of fully annotated leaf cells = 799 (92.37%)
+======================================================================
+
+Information: Total number of synthesis invariant points = 102 , annotated synthesis invariant points = 102, annotation_ratio = 100.00%
+1
+update_power
+Information: Using automatic max wire load selection group 'predcaps'. (ENV-003)
+Information: Using automatic min wire load selection group 'predcaps'. (ENV-003)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Building multi voltage information for entire design. (MV-022)
+Information: Running averaged power analysis... (PWR-601)
+Information: Running power calculation with 4 threads. (PWR-602)
+1
+report_timing -max_paths 1 > reports/${TOP}_pt_timing.rpt
+report_power               > reports/${TOP}_pt_power.rpt
+exit
+Information: Defining new variable 'LIB'. (CMD-041)
+Information: Defining new variable 'TOP'. (CMD-041)
+
+Timing updates: 1 (1 implicit, 0 explicit) (0 incremental, 1 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 2745.67 MB
+CPU usage for this session: 6 seconds 
+Elapsed time for this session: 6 seconds
+Diagnostics summary: 1 error, 1 warning, 14 informationals
+
+Thank you for using pt_shell!

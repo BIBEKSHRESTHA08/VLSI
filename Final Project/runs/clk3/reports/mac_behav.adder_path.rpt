@@ -1,0 +1,70 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mac_behav
+Version: X-2025.06-SP1
+Date   : Sat Nov 28 16:38:13 2026
+****************************************
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_mac/acc_reg_0_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/acc_reg_30_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mac_behav          35000                 saed90nm_typ_ht
+  mac_top_TYPE0_DW01_add_2
+                     8000                  saed90nm_typ_ht
+  mac_top_TYPE0      35000                 saed90nm_typ_ht
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_mac/acc_reg_0_/CLK (DFFX1)                            0.00       0.00 r
+  u_mac/acc_reg_0_/Q (DFFX1)                              0.30       0.30 f
+  u_mac/add_26/A[0] (mac_top_TYPE0_DW01_add_2)            0.00       0.30 f
+  u_mac/add_26/U507/QN (NAND2X0)                          0.12       0.42 r
+  u_mac/add_26/U461/ZN (INVX0)                            0.10       0.52 f
+  u_mac/add_26/U301/QN (AOI21X1)                          0.23       0.75 r
+  u_mac/add_26/U295/QN (OAI21X1)                          0.19       0.94 f
+  u_mac/add_26/U287/QN (AOI21X1)                          0.22       1.16 r
+  u_mac/add_26/U281/QN (OAI21X1)                          0.19       1.35 f
+  u_mac/add_26/U273/QN (AOI21X1)                          0.21       1.56 r
+  u_mac/add_26/U254/QN (OAI21X1)                          0.20       1.76 f
+  u_mac/add_26/U239/QN (AOI21X1)                          0.21       1.97 r
+  u_mac/add_26/U220/QN (OAI21X1)                          0.19       2.16 f
+  u_mac/add_26/U334/QN (AOI21X1)                          0.22       2.38 r
+  u_mac/add_26/U172/QN (OAI21X1)                          0.19       2.57 f
+  u_mac/add_26/U353/QN (AOI21X1)                          0.20       2.77 r
+  u_mac/add_26/U374/QN (OAI21X1)                          0.19       2.96 f
+  u_mac/add_26/U465/Q (AO21X1)                            0.18       3.14 f
+  u_mac/add_26/U464/Q (XOR2X1)                            0.18       3.32 r
+  u_mac/add_26/SUM[30] (mac_top_TYPE0_DW01_add_2)         0.00       3.32 r
+  u_mac/U7/Q (AO22X1)                                     0.14       3.46 r
+  u_mac/acc_reg_30_/D (DFFX1)                             0.03       3.49 r
+  data arrival time                                                  3.49
+
+  clock clk (rise edge)                                   3.00       3.00
+  clock network delay (ideal)                             0.00       3.00
+  u_mac/acc_reg_30_/CLK (DFFX1)                           0.00       3.00 r
+  library setup time                                     -0.12       2.88
+  data required time                                                 2.88
+  --------------------------------------------------------------------------
+  data required time                                                 2.88
+  data arrival time                                                 -3.49
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.61
+
+
+1

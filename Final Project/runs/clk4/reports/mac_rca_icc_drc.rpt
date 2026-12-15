@@ -1,0 +1,165 @@
+Warning: Cell contains tie connections which are not connected to real PG. (MW-349)
+Warning: Ignore contact DIFFCON. (ZRT-015)
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = M1
+Cell Max-Routing-Layer = M9
+Information: Multiple default contact VIA12C found for layer VIA1. (ZRT-021)
+Warning: Contact VIA89's lower layer enclosure width does not satisfy end of line enclosure design rule. (ZRT-042)
+Warning: Contact VIA89's upper layer enclosure width does not satisfy end of line enclosure design rule. (ZRT-042)
+Warning: Contact VIA89's lower layer enclosure height does not satisfy end of line enclosure design rule. (ZRT-042)
+Warning: Contact VIA89's upper layer enclosure height does not satisfy end of line enclosure design rule. (ZRT-042)
+Warning: Contact VIA89C's lower layer enclosure height does not satisfy end of line enclosure design rule. (ZRT-042)
+Warning: Contact VIA89C's upper layer enclosure width does not satisfy end of line enclosure design rule. (ZRT-042)
+Warning: Contact VIA89C's lower layer enclosure width does not satisfy end of line enclosure design rule. (ZRT-042)
+Warning: Contact VIA89C's upper layer enclosure height does not satisfy end of line enclosure design rule. (ZRT-042)
+Via on layer (VIA1) needs more than one tracks
+Warning: Layer M2 pitch 0.320 may be too small: wire/via-down 0.360, wire/via-up 0.320. (ZRT-026)
+Via on layer (VIA3) needs more than one tracks
+Warning: Layer M3 pitch 0.320 may be too small: wire/via-down 0.320, wire/via-up 0.360. (ZRT-026)
+Via on layer (VIA3) needs more than one tracks
+Warning: Layer M4 pitch 0.320 may be too small: wire/via-down 0.360, wire/via-up 0.320. (ZRT-026)
+Via on layer (VIA5) needs more than one tracks
+Warning: Layer M5 pitch 0.320 may be too small: wire/via-down 0.320, wire/via-up 0.360. (ZRT-026)
+Via on layer (VIA5) needs more than one tracks
+Warning: Layer M6 pitch 0.320 may be too small: wire/via-down 0.360, wire/via-up 0.320. (ZRT-026)
+Via on layer (VIA7) needs more than one tracks
+Warning: Layer M7 pitch 0.320 may be too small: wire/via-down 0.320, wire/via-up 0.360. (ZRT-026)
+Wire on layer (M8) needs more than one tracks
+Via on layer (VIA7) needs more than one tracks
+Via on layer (VIA8) needs more than one tracks
+Warning: Layer M8 pitch 0.320 may be too small: wire/via-down 0.360, wire/via-up 0.465. (ZRT-026)
+Transition layer name: M8(7)
+
+
+Start checking for open nets ... 
+
+Total number of nets = 2020, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+
+Check 2020 nets, 0 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used   93  Alloctr   93  Proc 2449 
+Printing options for 'set_route_zrt_common_options'
+
+Printing options for 'set_route_zrt_detail_options'
+
+
+Begin full DRC check ...
+
+Information: Using 1 threads for routing. (ZRT-444)
+Checked	1/6 Partitions, Violations =	0
+Checked	2/6 Partitions, Violations =	0
+Checked	3/6 Partitions, Violations =	0
+Checked	4/6 Partitions, Violations =	0
+Checked	5/6 Partitions, Violations =	0
+Checked	6/6 Partitions, Violations =	0
+[DRC CHECK] Elapsed real time: 0:00:00 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DRC CHECK] Total (MB): Used  107  Alloctr  108  Proc 2449 
+Warning: No antenna rules defined, Skip antenna analysis. (ZRT-309)
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+Total Wire Length =                    39089 micron
+Total Number of Contacts =             13044
+Total Number of Wires =                10380
+Total Number of PtConns =              2789
+Total Number of Routed Wires =       10380
+Total Routed Wire Length =           38427 micron
+Total Number of Routed Contacts =       13044
+	Layer          M1 :        473 micron
+	Layer          M2 :      16915 micron
+	Layer          M3 :      16739 micron
+	Layer          M4 :       2201 micron
+	Layer          M5 :        597 micron
+	Layer          M6 :         38 micron
+	Layer          M7 :         40 micron
+	Layer          M8 :       1033 micron
+	Layer          M9 :       1053 micron
+	Via        VIA89C :        190
+	Via   VIA78C(rot) :        157
+	Via        VIA67C :        157
+	Via   VIA56C(rot) :        157
+	Via        VIA45C :        234
+	Via   VIA34C(rot) :        490
+	Via        VIA23C :       5690
+	Via        VIA12B :         12
+	Via   VIA12B(rot) :        886
+	Via        VIA12C :          7
+	Via   VIA12C(rot) :       5064
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 13044 vias)
+ 
+    Layer VIA1       =  0.00% (0      / 5969    vias)
+        Un-optimized = 100.00% (5969    vias)
+    Layer VIA2       =  0.00% (0      / 5690    vias)
+        Un-optimized = 100.00% (5690    vias)
+    Layer VIA3       =  0.00% (0      / 490     vias)
+        Un-optimized = 100.00% (490     vias)
+    Layer VIA4       =  0.00% (0      / 234     vias)
+        Un-optimized = 100.00% (234     vias)
+    Layer VIA5       =  0.00% (0      / 157     vias)
+        Un-optimized = 100.00% (157     vias)
+    Layer VIA6       =  0.00% (0      / 157     vias)
+        Un-optimized = 100.00% (157     vias)
+    Layer VIA7       =  0.00% (0      / 157     vias)
+        Un-optimized = 100.00% (157     vias)
+    Layer VIA8       =  0.00% (0      / 190     vias)
+        Un-optimized = 100.00% (190     vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 13044 vias)
+ 
+    Layer VIA1       =  0.00% (0      / 5969    vias)
+    Layer VIA2       =  0.00% (0      / 5690    vias)
+    Layer VIA3       =  0.00% (0      / 490     vias)
+    Layer VIA4       =  0.00% (0      / 234     vias)
+    Layer VIA5       =  0.00% (0      / 157     vias)
+    Layer VIA6       =  0.00% (0      / 157     vias)
+    Layer VIA7       =  0.00% (0      / 157     vias)
+    Layer VIA8       =  0.00% (0      / 190     vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 13044 vias)
+ 
+    Layer VIA1       =  0.00% (0      / 5969    vias)
+        Un-optimized = 100.00% (5969    vias)
+    Layer VIA2       =  0.00% (0      / 5690    vias)
+        Un-optimized = 100.00% (5690    vias)
+    Layer VIA3       =  0.00% (0      / 490     vias)
+        Un-optimized = 100.00% (490     vias)
+    Layer VIA4       =  0.00% (0      / 234     vias)
+        Un-optimized = 100.00% (234     vias)
+    Layer VIA5       =  0.00% (0      / 157     vias)
+        Un-optimized = 100.00% (157     vias)
+    Layer VIA6       =  0.00% (0      / 157     vias)
+        Un-optimized = 100.00% (157     vias)
+    Layer VIA7       =  0.00% (0      / 157     vias)
+        Un-optimized = 100.00% (157     vias)
+    Layer VIA8       =  0.00% (0      / 190     vias)
+        Un-optimized = 100.00% (190     vias)
+ 
+
+
+Verify Summary:
+
+Total number of nets = 2020, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 0
+Total number of antenna violations = no antenna rules defined
+Total number of voltage-area violations = no voltage-areas defined
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+1

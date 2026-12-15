@@ -1,0 +1,47 @@
+ 
+****************************************
+Report : area
+Design : mac_behav
+Version: X-2025.06-SP1
+Date   : Tue Nov 24 01:55:48 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db)
+
+Number of ports:                          298
+Number of nets:                          2348
+Number of cells:                         2012
+Number of combinational cells:           1939
+Number of sequential cells:                66
+Number of macros/black boxes:               0
+Number of buf/inv:                        315
+Number of references:                       1
+
+Combinational area:              17189.683392
+Buf/Inv area:                     2179.584040
+Noncombinational area:            1667.174383
+Macro/Black Box area:                0.000000
+Net Interconnect area:             863.079166
+
+Total cell area:                 18856.857775
+Total area:                      19719.936942
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------
+mac_behav                         18856.8578    100.0      0.0000     0.0000  0.0000  mac_behav
+u_mac                             18856.8578    100.0    684.7488  1667.1744  0.0000  mac_top_TYPE0
+u_mac/add_26                       2347.3152     12.4   2347.3152     0.0000  0.0000  mac_top_TYPE0_DW01_add_2
+u_mac/mult_26                     14157.6194     75.1  14157.6194     0.0000  0.0000  mac_top_TYPE0_DW_mult_uns_2
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------------------------
+Total                                                  17189.6834  1667.1744  0.0000
+
+1

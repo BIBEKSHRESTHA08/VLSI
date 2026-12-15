@@ -1,0 +1,83 @@
+Loading db file '/h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : mac_csa
+Version: X-2025.06-SP1
+Date   : Tue Nov 24 01:56:40 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db)
+
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+mac_csa                35000             saed90nm_typ_ht
+mac_top_TYPE3          35000             saed90nm_typ_ht
+pp_gen                 8000              saed90nm_typ_ht
+mac_red_csa            35000             saed90nm_typ_ht
+csa32_0                8000              saed90nm_typ_ht
+cla32                  8000              saed90nm_typ_ht
+cla_0                  8000              saed90nm_typ_ht
+csa32_1                8000              saed90nm_typ_ht
+csa32_2                8000              saed90nm_typ_ht
+csa32_3                8000              saed90nm_typ_ht
+csa32_4                8000              saed90nm_typ_ht
+csa32_5                8000              saed90nm_typ_ht
+csa32_6                8000              saed90nm_typ_ht
+csa32_7                8000              saed90nm_typ_ht
+csa32_8                8000              saed90nm_typ_ht
+csa32_9                8000              saed90nm_typ_ht
+csa32_10               8000              saed90nm_typ_ht
+csa32_11               8000              saed90nm_typ_ht
+csa32_12               8000              saed90nm_typ_ht
+csa32_13               8000              saed90nm_typ_ht
+csa32_14               8000              saed90nm_typ_ht
+cla_1                  8000              saed90nm_typ_ht
+
+
+Global Operating Voltage = 1.2  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =   1.2143 mW   (86%)
+  Net Switching Power  = 198.0828 uW   (14%)
+                         ---------
+Total Dynamic Power    =   1.4124 mW  (100%)
+
+Cell Leakage Power     = 469.0069 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network     21.3976            0.0000            0.0000           21.3976  (   1.14%)  i
+register       -1.5746e+01            7.0597        2.8507e+07           19.8207 (   1.05%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  1.2087e+03          191.0231        4.4050e+08        1.8402e+03  (  97.81%)
+--------------------------------------------------------------------------------------------------
+Total          1.2143e+03 uW       198.0828 uW     4.6901e+08 pW     1.8814e+03 uW
+1

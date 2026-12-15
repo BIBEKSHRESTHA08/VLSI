@@ -1,0 +1,53 @@
+Warning: bus naming style '' is not valid. (UCN-32)
+Current time:       Sun Dec  6 21:20:29 2026
+Hostname:           blackhawk24.ece.uah.edu
+CPU Model:          Intel(R) Xeon(R) Gold 6444Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 46080 KB : Freq = 3.92 GHz
+OS:                 Linux 5.14.0-687.34.1.el9_8.x86_64
+RAM:                250 GB (Free  54 GB)
+Swap:                31 GB (Free   0 GB)
+Work Filesystem:    /home mounted to /dev/mapper/h2-h2
+Tmp Filesystem:     / mounted to /dev/mapper/rhel-root
+Work Disk:          10727 GB (Free 4343 GB)
+Tmp Disk:           660 GB (Free 554 GB)
+
+CPU Load: 370%, Ram Free: 54 GB, Swap Free: 0 GB, Work Disk Free: 4343 GB, Tmp Disk Free: 554 GB
+Current time:       Sun Dec  6 21:20:29 2026
+Hostname:           blackhawk24.ece.uah.edu
+CPU Model:          Intel(R) Xeon(R) Gold 6444Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 46080 KB : Freq = 3.94 GHz
+OS:                 Linux 5.14.0-687.34.1.el9_8.x86_64
+RAM:                250 GB (Free  54 GB)
+Swap:                31 GB (Free   0 GB)
+Work Filesystem:    /home mounted to /dev/mapper/h2-h2
+Tmp Filesystem:     / mounted to /dev/mapper/rhel-root
+Work Disk:          10727 GB (Free 4343 GB)
+Tmp Disk:           660 GB (Free 554 GB)
+
+CPU Load: 370%, Ram Free: 54 GB, Swap Free: 0 GB, Work Disk Free: 4343 GB, Tmp Disk Free: 554 GB
+icc_shell> gui_start
+Information: Visibility is turned ON for cells and cell contents because the task is set to Block Implementation (GUI-026)
+icc_shell> open_mw_lib icc/mac_cla_LIB
+{mac_cla_LIB}
+icc_shell> open_mw_cel mac_cla_route
+Preparing data for query................... 
+Warning: No valid link library found; check the link_library variable. (IFS-008)
+Information: Opened "mac_cla_route.CEL;1" from "/home/bs0207/vlsi_project/runs/clk20/icc/mac_cla_LIB" library. (MWUI-068)
+{mac_cla_route}
+icc_shell> clear
+Error: unknown command 'clear' (CMD-005)
+icc_shell> ./build/simv_rtl_csa | grep RESULT
+Error: unknown command './build/simv_rtl_csa' (CMD-005)
+icc_shell> clear
+Error: unknown command 'clear' (CMD-005)
+icc_shell> ./build/simv_rtl_csa | grep RESULT
+Error: unknown command './build/simv_rtl_csa' (CMD-005)
+icc_shell> exit
+
+Memory usage for this session 195 Mbytes.
+Memory usage for this session including child processes 195 Mbytes.
+CPU usage for this session 2 seconds ( 0.00 hours ).
+Elapsed time for this session 364 seconds ( 0.10 hours ).
+
+Thank you...
+

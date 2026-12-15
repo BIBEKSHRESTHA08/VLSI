@@ -1,0 +1,44 @@
+ 
+****************************************
+Report : reference
+Design : mac_rca
+Version: X-2025.06-SP1
+Date   : Mon Nov 23 21:11:44 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1             saed90nm_typ_ht
+                                  7.372800      34    250.675196  
+AO22X1             saed90nm_typ_ht
+                                 11.980800      64    766.771179  
+DFFX1              saed90nm_typ_ht
+                                 24.883200      66   1642.291180  n
+FADDX1             saed90nm_typ_ht
+                                 29.491199     224   6606.028687  r
+HADDX1             saed90nm_typ_ht
+                                 15.667200      16    250.675201  r
+INVX0              saed90nm_typ_ht
+                                  5.529600      33    182.476805  
+NBUFFX2            saed90nm_typ_ht
+                                  5.529600       8     44.236801  
+NOR2X0             saed90nm_typ_ht
+                                  5.529600     256   1415.577637  
+NOR3X0             saed90nm_typ_ht
+                                  8.294400       2     16.588800  
+XOR2X1             saed90nm_typ_ht
+                                 13.824000      64    884.736023  
+-----------------------------------------------------------------------------
+Total 10 references                                 12060.057508
+1

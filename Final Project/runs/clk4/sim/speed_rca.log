@@ -1,0 +1,28 @@
+Command: /home/bs0207/vlsi_fast/./build/simv_speed_rca -l sim/speed_rca.log
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-1_Full64; Runtime version X-2025.06-1_Full64;  Nov 24 02:31 2026
+Doing SDF annotation ...... Done
+cycle | inputs applied now          | acc now    expected   ok?
+    0 | en=0 clr=1 a=0000 b=0000 | 00000000   00000000   yes
+    1 | en=1 clr=0 a=0003 b=0005 | 00000000   00000000   yes
+    2 | en=1 clr=0 a=ffff b=ffff | 00000000   00000000   yes
+    3 | en=1 clr=0 a=0000 b=1234 | 0000000f   0000000f   yes
+    4 | en=1 clr=0 a=0001 b=beef | fffe0010   fffe0010   yes
+    5 | en=1 clr=0 a=8000 b=8000 | fffe0010   fffe0010   yes
+    6 | en=0 clr=0 a=ffff b=ffff | fffebeff   fffebeff   yes
+    7 | en=1 clr=1 a=ffff b=ffff | 3ffebeff   3ffebeff   yes
+    8 | en=1 clr=0 a=ffff b=ffff | 3ffebeff   3ffebeff   yes
+    9 | en=1 clr=0 a=ffff b=ffff | 00000000   00000000   yes
+   10 | en=1 clr=0 a=ffff b=ffff | fffe0001   fffe0001   yes
+   11 | en=1 clr=0 a=ffff b=ffff | fffc0002   fffc0002   yes
+   12 | en=1 clr=0 a=ffff b=ffff | fffa0003   fffa0003   yes
+   13 | en=1 clr=0 a=ffff b=ffff | fff80004   fff80004   yes
+   14 | en=1 clr=0 a=ffff b=ffff | fff60005   fff60005   yes
+RESULT mac_tb: PASS (20021 cycles checked)
+$finish called from file "tb/mac_tb.sv", line 49.
+$finish at simulation time             80096000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 80096000 ps
+CPU Time:      3.060 seconds;       Data structure size:   0.4Mb
+Tue Nov 24 02:31:50 2026

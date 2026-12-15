@@ -1,0 +1,107 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mac_csa
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:02:14 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 125/125/125
+
+Information: Percent of Arnoldi-based delays =  5.39%
+
+  Startpoint: u_mac/a_r_reg_15_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/acc_reg_29_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.01       0.01
+  u_mac/a_r_reg_15_/CLK (DFFX1)                           0.00       0.01 r
+  u_mac/a_r_reg_15_/Q (DFFX1)                             0.36       0.37 f
+  u_mac/g_csa_u_pp/a[15] (pp_gen)                         0.00       0.37 f
+  u_mac/g_csa_u_pp/U52/ZN (INVX2)                         0.11 &     0.48 r
+  u_mac/g_csa_u_pp/U33/QN (NOR2X0)                        0.10 &     0.58 f
+  u_mac/g_csa_u_pp/pp[15] (pp_gen)                        0.00       0.58 f
+  u_mac/g_csa_u_red/pp[15] (mac_red_csa)                  0.00       0.58 f
+  u_mac/g_csa_u_red/g_l1_0__u/x[15] (csa32_0)             0.00       0.58 f
+  u_mac/g_csa_u_red/g_l1_0__u/g_fa_15__u_fa_U3/Q (XOR2X1)
+                                                          0.16 &     0.74 f
+  u_mac/g_csa_u_red/g_l1_0__u/g_fa_15__u_fa_U2/Q (AO22X1)
+                                                          0.14 &     0.88 f
+  u_mac/g_csa_u_red/g_l1_0__u/c[16] (csa32_0)             0.00       0.88 f
+  u_mac/g_csa_u_red/g_l2_0__u/y[16] (csa32_10)            0.00       0.88 f
+  u_mac/g_csa_u_red/g_l2_0__u/g_fa_16__u_fa_U3/Q (XOR2X1)
+                                                          0.15 &     1.03 f
+  u_mac/g_csa_u_red/g_l2_0__u/g_fa_16__u_fa_U2/Q (AO22X1)
+                                                          0.15 &     1.17 f
+  u_mac/g_csa_u_red/g_l2_0__u/c[17] (csa32_10)            0.00       1.17 f
+  u_mac/g_csa_u_red/g_l3_0__u/y[17] (csa32_6)             0.00       1.17 f
+  u_mac/g_csa_u_red/g_l3_0__u/g_fa_17__u_fa_U3/Q (XOR2X1)
+                                                          0.15 &     1.32 f
+  u_mac/g_csa_u_red/g_l3_0__u/g_fa_17__u_fa_U2/Q (AO22X1)
+                                                          0.14 &     1.46 f
+  u_mac/g_csa_u_red/g_l3_0__u/c[18] (csa32_6)             0.00       1.46 f
+  u_mac/g_csa_u_red/g_l4_0__u/y[18] (csa32_4)             0.00       1.46 f
+  u_mac/g_csa_u_red/g_l4_0__u/g_fa_18__u_fa_U3/Q (XOR2X1)
+                                                          0.15 &     1.62 f
+  u_mac/g_csa_u_red/g_l4_0__u/g_fa_18__u_fa_U2/Q (AO22X1)
+                                                          0.14 &     1.76 f
+  u_mac/g_csa_u_red/g_l4_0__u/c[19] (csa32_4)             0.00       1.76 f
+  u_mac/g_csa_u_red/u_l5/y[19] (csa32_2)                  0.00       1.76 f
+  u_mac/g_csa_u_red/u_l5/g_fa_19__u_fa_U3/Q (XOR2X1)      0.14 &     1.90 f
+  u_mac/g_csa_u_red/u_l5/g_fa_19__u_fa_U2/Q (AO22X1)      0.14 &     2.04 f
+  u_mac/g_csa_u_red/u_l5/c[20] (csa32_2)                  0.00       2.04 f
+  u_mac/g_csa_u_red/u_l6/y[20] (csa32_1)                  0.00       2.04 f
+  u_mac/g_csa_u_red/u_l6/g_fa_20__u_fa_U3/Q (XOR2X1)      0.14 &     2.18 f
+  u_mac/g_csa_u_red/u_l6/g_fa_20__u_fa_U1/Q (XOR2X1)      0.15 &     2.33 f
+  u_mac/g_csa_u_red/u_l6/s[20] (csa32_1)                  0.00       2.33 f
+  u_mac/g_csa_u_red/u_cla/a[20] (cla32)                   0.00       2.33 f
+  u_mac/g_csa_u_red/u_cla/u_hi/a[4] (cla_1)               0.00       2.33 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U146/Q (XOR2X1)            0.14 &     2.47 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U162/Q (AO22X1)            0.15 &     2.62 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U163/Q (AO22X1)            0.14 &     2.76 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U164/Q (AO22X1)            0.16 &     2.92 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U89/Q (AO22X1)             0.14 &     3.06 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U57/Q (AO222X1)            0.12 &     3.18 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U76/Q (AND2X1)             0.10 &     3.28 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U73/QN (NOR2X0)            0.06 &     3.34 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U72/QN (NAND2X1)           0.04 &     3.39 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U6/QN (NAND2X1)            0.08 &     3.47 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U30/QN (NAND2X4)           0.05 &     3.51 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U63/QN (NAND2X1)           0.05 &     3.56 r
+  u_mac/g_csa_u_red/u_cla/u_hi/U62/QN (NAND2X0)           0.06 &     3.63 f
+  u_mac/g_csa_u_red/u_cla/u_hi/U61/Q (XOR2X1)             0.12 &     3.75 r
+  u_mac/g_csa_u_red/u_cla/u_hi/sum[13] (cla_1)            0.00       3.75 r
+  u_mac/g_csa_u_red/u_cla/sum[29] (cla32)                 0.00       3.75 r
+  u_mac/g_csa_u_red/acc_next[29] (mac_red_csa)            0.00       3.75 r
+  u_mac/U3/Q (AO22X1)                                     0.10 &     3.86 r
+  u_mac/acc_reg_29_/D (DFFX1)                             0.00 &     3.86 r
+  data arrival time                                                  3.86
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (propagated)                        0.01       4.01
+  u_mac/acc_reg_29_/CLK (DFFX1)                           0.00       4.01 r
+  library setup time                                     -0.11       3.90
+  data required time                                                 3.90
+  --------------------------------------------------------------------------
+  data required time                                                 3.90
+  data arrival time                                                 -3.86
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.04
+
+
+1

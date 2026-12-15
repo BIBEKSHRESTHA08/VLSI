@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : mac_cla
+Version: X-2025.06-SP1
+Date   : Mon Nov 23 21:11:47 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              36.00
+  Critical Path Length:         11.27
+  Critical Path Slack:           8.61
+  Critical Path Clk Period:     20.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          5
+  Hierarchical Port Count:        330
+  Leaf Cell Count:                879
+  Buf/Inv Cell Count:              89
+  Buf Cell Count:                   8
+  Inv Cell Count:                  81
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       813
+  Sequential Cell Count:           66
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    11110.809542
+  Noncombinational Area:  1642.291180
+  Buf/Inv Area:            492.134413
+  Total Buffer Area:            44.24
+  Total Inverter Area:         447.90
+  Macro/Black Box Area:      0.000000
+  Net Area:                538.132706
+  -----------------------------------
+  Cell Area:             12753.100721
+  Design Area:           13291.233427
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:          1156
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: blackhawk24.ece.uah.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.19
+  Logic Optimization:                  0.12
+  Mapping Optimization:                0.14
+  -----------------------------------------
+  Overall Compile Time:                0.78
+  Overall Compile Wall Clock Time:     1.07
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

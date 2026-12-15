@@ -1,0 +1,993 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version X-2025.06-SP1 for linux64 - Jul 15, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Initializing gui preferences from file  /home/bs0207/.synopsys_dc_gui/preferences.tcl
+Current time:       Tue Nov 24 01:56:28 2026
+Hostname:           blackhawk24.ece.uah.edu
+CPU Model:          Intel(R) Xeon(R) Gold 6444Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 46080 KB : Freq = 4.00 GHz
+OS:                 Linux 5.14.0-687.34.1.el9_8.x86_64
+RAM:                250 GB (Free  54 GB)
+Swap:                31 GB (Free   2 GB)
+Work Filesystem:    /home mounted to /dev/mapper/h2-h2
+Tmp Filesystem:     / mounted to /dev/mapper/rhel-root
+Work Disk:          10727 GB (Free 4376 GB)
+Tmp Disk:           660 GB (Free 556 GB)
+
+CPU Load: 314%, Ram Free: 54 GB, Swap Free: 2 GB, Work Disk Free: 4376 GB, Tmp Disk Free: 556 GB
+# dc.tcl - synthesize one MAC version
+#   run:  TOP=mac_rca dc_shell -f syn/dc.tcl
+set TOP $env(TOP)
+mac_csa
+set_svf output/$TOP.svf
+1
+# SAED 90 nm library
+set LIB /h2/milenka/snps_design_flow_tutorial/dc/ref/models
+/h2/milenka/snps_design_flow_tutorial/dc/ref/models
+set search_path       "$search_path . $LIB"
+. /apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn /apps/synopsys2025/syn/X-2025.06-SP1/dw/syn_ver /apps/synopsys2025/syn/X-2025.06-SP1/dw/sim_ver . /h2/milenka/snps_design_flow_tutorial/dc/ref/models
+set target_library    saed90nm_typ_ht.db
+saed90nm_typ_ht.db
+set synthetic_library dw_foundation.sldb
+dw_foundation.sldb
+set link_library      "* $target_library $synthetic_library"
+* saed90nm_typ_ht.db dw_foundation.sldb
+# read the design
+file mkdir work_$TOP
+define_design_lib WORK -path work_$TOP
+1
+analyze -format sverilog [glob src/*.sv]
+Running PRESTO HDLC
+Compiling source file ./src/mac_red_csa.sv
+Compiling source file ./src/csa32.sv
+Compiling source file ./src/pp_gen.sv
+Compiling source file ./src/full_adder.sv
+Compiling source file ./src/rca.sv
+Compiling source file ./src/lcu4.sv
+Compiling source file ./src/cla4.sv
+Compiling source file ./src/cla.sv
+Compiling source file ./src/cla32.sv
+Compiling source file ./src/mac_top.sv
+Compiling source file ./src/mac_tops.sv
+Presto compilation completed successfully.
+Loading db file '/h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db'
+Loading db file '/apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/dw_foundation.sldb'
+1
+elaborate $TOP
+Loading db file '/apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/gtech.db'
+Loading db file '/apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'saed90nm_typ_ht'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully. (mac_csa)
+Module: mac_csa, Ports: 68, Input: 36, Output: 32, Inout: 0
+Module: mac_csa, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module mac_csa report end. (ELAB-965)
+Elaborated 1 design.
+Current design is now 'mac_csa'.
+Information: Building the design 'mac_top' instantiated from design 'mac_csa' with
+	the parameters "3". (HDL-193)
+
+Inferred memory devices in process in routine 'mac_top_TYPE3' in file
+	 ./src/mac_top.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|      clr_r_reg      | Flip-flop |   1   |  N  | N  | None  | None  | N  |  18  |
+|       a_r_reg       | Flip-flop |  16   |  Y  | N  | None  | None  | N  |  18  |
+|       b_r_reg       | Flip-flop |  16   |  Y  | N  | None  | None  | N  |  18  |
+|      en_r_reg       | Flip-flop |   1   |  N  | N  | None  | None  | N  |  18  |
+|       acc_reg       | Flip-flop |  32   |  Y  | N  | None  | None  | N  |  45  |
+==================================================================================
+Presto compilation completed successfully. (mac_top_TYPE3)
+Module: mac_top_TYPE3, Ports: 68, Input: 36, Output: 32, Inout: 0
+Module: mac_top_TYPE3, Registers: 66, Async set/reset: 0, Sync set/reset: 0
+Information: Module mac_top_TYPE3 report end. (ELAB-965)
+Information: Building the design 'pp_gen'. (HDL-193)
+Presto compilation completed successfully. (pp_gen)
+Module: pp_gen, Ports: 288, Input: 32, Output: 256, Inout: 0
+Module: pp_gen, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module pp_gen report end. (ELAB-965)
+Information: Building the design 'mac_red_csa'. (HDL-193)
+Presto compilation completed successfully. (mac_red_csa)
+Module: mac_red_csa, Ports: 320, Input: 288, Output: 32, Inout: 0
+Module: mac_red_csa, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module mac_red_csa report end. (ELAB-965)
+Information: Building the design 'csa32'. (HDL-193)
+Presto compilation completed successfully. (csa32)
+Module: csa32, Ports: 160, Input: 96, Output: 64, Inout: 0
+Module: csa32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module csa32 report end. (ELAB-965)
+Information: Building the design 'cla32'. (HDL-193)
+Presto compilation completed successfully. (cla32)
+Module: cla32, Ports: 98, Input: 65, Output: 33, Inout: 0
+Module: cla32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module cla32 report end. (ELAB-965)
+Information: Building the design 'full_adder'. (HDL-193)
+Presto compilation completed successfully. (full_adder)
+Module: full_adder, Ports: 5, Input: 3, Output: 2, Inout: 0
+Module: full_adder, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module full_adder report end. (ELAB-965)
+Information: Building the design 'cla'. (HDL-193)
+Presto compilation completed successfully. (cla)
+Module: cla, Ports: 50, Input: 33, Output: 17, Inout: 0
+Module: cla, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module cla report end. (ELAB-965)
+Information: Building the design 'cla4'. (HDL-193)
+Presto compilation completed successfully. (cla4)
+Module: cla4, Ports: 15, Input: 9, Output: 6, Inout: 0
+Module: cla4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module cla4 report end. (ELAB-965)
+Information: Building the design 'lcu4'. (HDL-193)
+Presto compilation completed successfully. (lcu4)
+Module: lcu4, Ports: 14, Input: 9, Output: 5, Inout: 0
+Module: lcu4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module lcu4 report end. (ELAB-965)
+1
+link
+
+  Linking design 'mac_csa'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (10 designs)              /home/bs0207/vlsi_fast/mac_csa.db, etc
+  saed90nm_typ_ht (library)   /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db
+  dw_foundation.sldb (library) /apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/dw_foundation.sldb
+
+Information: Summary of messages issued during linking: (LINK-1806)
+No messages were issued during linking.
+1
+# constraints: 20 ns clock, same for every version
+create_clock -period 4 [get_ports clk]
+1
+set_input_delay  0 -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+1
+set_output_delay 0 -clock clk [all_outputs]
+1
+# fold the small blocks into the row adders (keeps the netlist readable)
+set_ungroup [get_designs -quiet {full_adder* cla4* lcu4*}] true
+1
+compile -map_effort high
+CPU Load: 4%, Ram Free: 54 GB, Swap Free: 2 GB, Work Disk Free: 4376 GB, Tmp Disk Free: 556 GB
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | X-2025.06-DWBB_202506.1 |     *     |
+| Licensed DW Building Blocks        | X-2025.06-DWBB_202506.1 |     *     |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler                                                                   |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 3661                                   |
+| Number of User Hierarchies                              | 519                                    |
+| Sequential Cell Count                                   | 66                                     |
+| Macro Count                                             | 0                                      |
+| Pad Count                                               | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 2                                      |
+| Number of VT Class                                      | 1                                      |
+| Number of Clocks                                        | 1                                      |
+| Number of Dont Touch Cells                              | 7                                      |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with Target Library Subset (with clock_path)     | false  (false )                        |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+
+Information: There are 285 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'lcu4_0'
+  Processing 'cla4_0'
+  Processing 'cla_0'
+  Processing 'cla32'
+  Processing 'full_adder_0'
+  Processing 'csa32_0'
+  Processing 'mac_red_csa'
+  Processing 'pp_gen'
+  Processing 'mac_top_TYPE3'
+  Processing 'mac_csa'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[0].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l6/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_l5/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[1].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l4[0].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[1].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l3[0].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[3].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[2].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[1].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l2[0].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[4].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[3].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[2].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[1].u/g_fa[0].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[31].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[30].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[29].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[28].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[27].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[26].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[25].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[24].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[23].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[22].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[21].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[20].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[19].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[18].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[17].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[16].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[15].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[14].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[13].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[12].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[11].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[10].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[9].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[8].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[7].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[6].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[5].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[4].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[3].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[2].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/g_l1[0].u/g_fa[1].u_fa. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[3].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[2].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[1].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[0].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[3].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[2].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[1].u_blk. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[3].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[2].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[1].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/g_blk[0].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[3].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[2].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[1].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_lo/g_blk[0].u_blk/u_lcu. (OPT-772)
+Information: Ungrouping hierarchy u_mac/g_csa.u_red/u_cla/u_hi/u_lcu. (OPT-772)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01   28166.9      3.16      62.2       0.0                          
+    0:00:01   28157.6      3.16      62.1       0.0                          
+    0:00:01   28157.6      3.16      62.1       0.0                          
+    0:00:01   28107.9      3.16      62.1       0.0                          
+    0:00:01   28107.9      3.16      62.1       0.0                          
+    0:00:01   25279.5      2.48      40.3       0.0                          
+    0:00:01   25290.5      2.52      40.7       0.0                          
+    0:00:01   25286.9      2.52      40.6       0.0                          
+    0:00:01   25286.9      2.52      40.6       0.0                          
+    0:00:01   25286.9      2.52      40.6       0.0                          
+    0:00:02   25286.9      2.52      40.6       0.0                          
+    0:00:02   25286.9      2.52      40.6       0.0                          
+    0:00:02   25286.9      2.52      40.6       0.0                          
+    0:00:02   25286.9      2.52      40.6       0.0                          
+    0:00:02   25286.9      2.52      40.6       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:02   25286.9      2.52      40.6       0.0                          
+    0:00:02   25286.9      2.52      40.6       0.0                          
+    0:00:02   25286.9      2.52      40.6       0.0                          
+    0:00:02   25335.7      2.43      34.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25371.6      2.38      33.0       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25423.3      2.34      32.1       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25485.9      2.31      31.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25504.4      2.29      31.0       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25513.6      2.28      30.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25554.1      2.26      30.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25636.1      2.25      30.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25617.7      2.23      29.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25684.1      2.21      29.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25798.3      2.21      29.0       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25851.8      2.17      28.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25922.8      2.15      28.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25959.6      2.15      28.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   25984.5      2.15      28.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26003.9      2.11      27.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26067.5      2.09      27.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26121.8      2.08      27.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26147.6      2.08      27.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26149.5      2.08      27.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26147.6      2.07      27.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26175.3      2.07      27.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26174.4      2.07      27.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26171.6      2.06      27.1       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26199.2      2.06      27.1       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26238.9      2.04      27.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26234.3      2.03      26.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26273.0      2.02      26.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26269.3      2.01      26.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:02   26280.3      2.00      26.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26273.9      2.00      26.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26325.5      2.00      29.1       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26359.6      1.95      30.1       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26471.1      1.92      34.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26505.2      1.91      35.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26526.4      1.90      35.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26549.5      1.90      35.0       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26589.1      1.89      34.9       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26603.8      1.89      34.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26625.9      1.88      34.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26640.7      1.88      34.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26770.6      1.86      34.5       0.0                          
+    0:00:03   26728.2      1.77      33.5       0.0 u_mac/acc_reg[30]/D      
+    0:00:03   26728.2      1.71      33.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26717.2      1.65      31.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26699.7      1.60      29.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:03   26703.4      1.59      29.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26940.2      1.55      30.0       0.0                          
+    0:00:04   26945.7      1.54      29.9       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26971.5      1.53      29.9       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26990.9      1.52      29.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26988.1      1.50      29.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26982.6      1.46      28.0       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26965.1      1.46      28.0       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26962.3      1.45      27.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26976.2      1.44      27.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26979.8      1.43      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26983.5      1.43      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:04   26938.4      1.43      27.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   26948.5      1.42      27.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27011.2      1.40      27.1       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27037.0      1.39      26.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27039.7      1.38      26.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27052.6      1.37      26.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27093.2      1.36      26.8       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27105.2      1.35      26.7       0.0                          
+    0:00:05   27107.0      1.35      26.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27070.2      1.35      26.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27085.8      1.35      27.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27082.1      1.35      27.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27058.2      1.35      27.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27058.2      1.35      27.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27058.2      1.35      27.4       0.0 u_mac/acc_reg[29]/D      
+    0:00:05   27058.2      1.35      27.4       0.0 u_mac/acc_reg[29]/D      
+    0:00:05   27063.7      1.35      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:05   27178.0      1.35      27.8       0.0                          
+    0:00:05   27225.9      1.34      27.7       0.0 u_mac/acc_reg[30]/D      
+    0:00:06   27225.0      1.34      27.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27225.0      1.34      27.7       0.0 u_mac/acc_reg[30]/D      
+    0:00:06   27210.2      1.34      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27246.2      1.33      27.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27244.3      1.33      27.7       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27260.0      1.33      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27303.3      1.33      27.5       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27331.0      1.32      27.5       0.0 u_mac/acc_reg[29]/D      
+    0:00:06   27354.9      1.32      27.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27390.0      1.32      27.4       0.0 u_mac/acc_reg[29]/D      
+    0:00:06   27390.9      1.32      27.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27431.4      1.32      27.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27638.8      1.32      27.8       0.0                          
+    0:00:06   27636.9      1.31      27.8       0.0 u_mac/acc_reg[29]/D      
+    0:00:06   27636.9      1.31      27.8       0.0 u_mac/acc_reg[29]/D      
+    0:00:06   27636.9      1.31      27.6       0.0 u_mac/acc_reg[19]/D      
+    0:00:06   27684.9      1.31      27.6       0.0 u_mac/acc_reg[19]/D      
+    0:00:06   27686.7      1.31      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:06   27686.7      1.31      27.6       0.0 u_mac/acc_reg[29]/D      
+    0:00:07   27743.8      1.31      27.6       0.0                          
+    0:00:07   27771.5      1.30      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:07   27767.8      1.30      27.6       0.0 u_mac/acc_reg[31]/D      
+    0:00:07   27765.0      1.29      27.6       0.0 u_mac/acc_reg[29]/D      
+    0:00:08   27762.3      1.29      27.5       0.0 u_mac/acc_reg[29]/D      
+    0:00:08   27863.7      1.25      23.4       0.0 u_mac/acc_reg[12]/D      
+    0:00:09   27838.8      1.25      23.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:09   27843.4      1.25      23.4       0.0 u_mac/acc_reg[29]/D      
+    0:00:09   27854.4      1.25      23.4       0.0 u_mac/acc_reg[31]/D      
+    0:00:09   27858.1      1.25      23.3       0.0 u_mac/acc_reg[31]/D      
+    0:00:09   27868.3      1.24      23.2       0.0 u_mac/acc_reg[31]/D      
+    0:00:09   27907.0      1.24      23.2       0.0 u_mac/acc_reg[29]/D      
+    0:00:09   27909.7      1.24      23.1       0.0 u_mac/acc_reg[29]/D      
+    0:00:09   27909.7      1.24      23.1       0.0                          
+    0:00:09   27903.3      1.24      23.1       0.0                          
+    0:00:09   27918.0      1.23      23.9       0.0 u_mac/acc_reg[29]/D      
+    0:00:09   27922.6      1.23      23.8       0.0 u_mac/acc_reg[29]/D      
+    0:00:10   27922.6      1.23      23.8       0.0                          
+    0:00:10   27929.1      1.23      23.9       0.0                          
+    0:00:10   27876.6      1.23      23.8       0.0                          
+    0:00:10   27865.5      1.23      23.8       0.0                          
+    0:00:10   27860.9      1.23      23.7       0.0                          
+    0:00:10   27865.5      1.23      23.4       0.0                          
+    0:00:10   27876.6      1.23      23.4       0.0                          
+    0:00:10   27877.5      1.23      23.4       0.0                          
+    0:00:10   27872.9      1.23      23.4       0.0                          
+    0:00:10   27860.0      1.23      22.7       0.0                          
+    0:00:10   27860.0      1.23      22.5       0.0                          
+    0:00:10   27824.9      1.23      22.4       0.0                          
+    0:00:10   27824.9      1.23      22.4       0.0                          
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:10   27824.9      1.23      22.4       0.0                          
+    0:00:10   27824.9      1.23      22.4       0.0                          
+    0:00:10   27348.5      1.23      22.4       0.0                          
+    0:00:10   27311.6      1.23      22.4       0.0                          
+    0:00:10   27311.6      1.23      22.4       0.0                          
+    0:00:10   27311.6      1.23      22.4       0.0                          
+    0:00:10   27311.6      1.23      22.4       0.0                          
+    0:00:10   27095.0      1.24      22.5       0.0                          
+    0:00:10   27030.5      1.24      22.5       0.0                          
+    0:00:10   27030.5      1.24      22.5       0.0                          
+    0:00:10   27030.5      1.24      22.5       0.0                          
+    0:00:10   27030.5      1.24      22.5       0.0                          
+    0:00:10   27030.5      1.24      22.5       0.0                          
+    0:00:10   27030.5      1.24      22.5       0.0                          
+    0:00:10   27026.8      1.23      22.3       0.0 u_mac/acc_reg[29]/D      
+    0:00:10   27037.9      1.23      22.3       0.0 u_mac/acc_reg[29]/D      
+    0:00:10   27063.7      1.23      22.3       0.0 u_mac/acc_reg[29]/D      
+    0:00:10   27061.9      1.23      22.3       0.0                          
+    0:00:10   27015.8      1.23      22.2       0.0                          
+    0:00:10   27015.8      1.23      22.2       0.0                          
+    0:00:10   27025.9      1.23      22.2       0.0                          
+    0:00:10   27049.0      1.23      22.2       0.0                          
+    0:00:10   27063.7      1.23      22.1       0.0                          
+    0:00:10   27081.2      1.23      22.0       0.0                          
+    0:00:10   27081.2      1.23      21.9       0.0 u_mac/acc_reg[29]/D      
+    0:00:10   27092.3      1.23      21.9       0.0 u_mac/acc_reg[29]/D      
+    0:00:10   27090.4      1.22      21.9       0.0                          
+Loading db file '/h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+CPU Load: 4%, Ram Free: 54 GB, Swap Free: 2 GB, Work Disk Free: 4376 GB, Tmp Disk Free: 556 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+# reports
+report_area -hierarchy           > reports/$TOP.area.rpt
+report_timing -max_paths 1       > reports/$TOP.timing.rpt
+report_qor                       > reports/$TOP.qor.rpt
+report_reference -hierarchy      > reports/$TOP.reference.rpt
+report_resources -hierarchy      > reports/$TOP.resources.rpt
+report_power                     > reports/$TOP.power.rpt
+# save the netlist
+change_names -rules verilog -hierarchy
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+1
+write -format verilog -hierarchy -output output/$TOP.v
+Writing verilog file '/home/bs0207/vlsi_fast/output/mac_csa.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+write -format ddc     -hierarchy -output output/$TOP.ddc
+Writing ddc file 'output/mac_csa.ddc'.
+1
+write_sdf output/$TOP.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/bs0207/vlsi_fast/output/mac_csa.sdf'. (WT-3)
+1
+# total count of each cell type in the whole design (for the comparison table)
+ungroup -all -flatten
+1
+report_reference                 > reports/$TOP.cells.rpt
+exit
+
+Memory usage for this session 168 Mbytes.
+Memory usage for this session including child processes 168 Mbytes.
+CPU usage for this session 13 seconds ( 0.00 hours ).
+Elapsed time for this session 15 seconds ( 0.00 hours ).
+
+Thank you...

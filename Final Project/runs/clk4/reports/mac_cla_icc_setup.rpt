@@ -1,0 +1,93 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mac_cla
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:01:53 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 125/125/125
+
+Information: Percent of Arnoldi-based delays = 10.73%
+
+  Startpoint: u_mac/a_r_reg_10_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/acc_reg_30_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.01       0.01
+  u_mac/a_r_reg_10_/CLK (DFFX1)                           0.00       0.01 r
+  u_mac/a_r_reg_10_/Q (DFFX1)                             0.37       0.38 f
+  u_mac/mult_35/a[10] (mac_top_TYPE2_DW_mult_uns_1)       0.00       0.38 f
+  u_mac/mult_35/U794/ZN (INVX4)                           0.09 @     0.47 r
+  u_mac/mult_35/U1853/QN (NOR2X1)                         0.13 @     0.60 f
+  u_mac/mult_35/U1663/ZN (INVX0)                          0.08 &     0.67 r
+  u_mac/mult_35/U1614/QN (NAND3X0)                        0.06 &     0.73 f
+  u_mac/mult_35/U1653/QN (NAND4X0)                        0.13 &     0.86 r
+  u_mac/mult_35/U1710/Q (XOR2X1)                          0.18 &     1.04 f
+  u_mac/mult_35/U2105/ZN (INVX2)                          0.05 &     1.08 r
+  u_mac/mult_35/U2067/QN (NAND2X4)                        0.03 &     1.11 f
+  u_mac/mult_35/U2093/QN (NAND2X2)                        0.05 &     1.17 r
+  u_mac/mult_35/U2358/Q (XOR2X1)                          0.13 &     1.30 f
+  u_mac/mult_35/U2359/Q (XOR2X1)                          0.19 &     1.49 f
+  u_mac/mult_35/U1491/Q (XOR3X1)                          0.36 &     1.86 f
+  u_mac/mult_35/U1828/QN (NOR2X2)                         0.05 &     1.91 r
+  u_mac/mult_35/U2354/ZN (INVX1)                          0.04 &     1.94 f
+  u_mac/mult_35/U2353/QN (NAND2X2)                        0.06 &     2.00 r
+  u_mac/mult_35/U2283/QN (NAND2X4)                        0.05 &     2.05 f
+  u_mac/mult_35/U142/QN (AOI21X1)                         0.20 &     2.26 r
+  u_mac/mult_35/U1590/Q (OA21X1)                          0.13 &     2.39 r
+  u_mac/mult_35/U1805/Q (OA21X1)                          0.13 &     2.53 r
+  u_mac/mult_35/U1787/Q (XOR2X1)                          0.14 &     2.67 f
+  u_mac/mult_35/product[18] (mac_top_TYPE2_DW_mult_uns_1)
+                                                          0.00       2.67 f
+  u_mac/g_cla_u_add/b[18] (cla32)                         0.00       2.67 f
+  u_mac/g_cla_u_add/u_hi/b[2] (cla_1)                     0.00       2.67 f
+  u_mac/g_cla_u_add/u_hi/U92/Q (XOR2X1)                   0.15 &     2.82 f
+  u_mac/g_cla_u_add/u_hi/U51/QN (NAND2X1)                 0.05 &     2.87 r
+  u_mac/g_cla_u_add/u_hi/U47/ZN (INVX0)                   0.05 &     2.92 f
+  u_mac/g_cla_u_add/u_hi/U145/QN (NAND2X2)                0.05 &     2.97 r
+  u_mac/g_cla_u_add/u_hi/U143/QN (NAND2X2)                0.04 &     3.00 f
+  u_mac/g_cla_u_add/u_hi/U137/QN (NAND2X2)                0.05 &     3.05 r
+  u_mac/g_cla_u_add/u_hi/U138/QN (NAND2X2)                0.04 &     3.09 f
+  u_mac/g_cla_u_add/u_hi/U30/Q (AO222X1)                  0.13 &     3.22 f
+  u_mac/g_cla_u_add/u_hi/U9/QN (NAND2X1)                  0.05 &     3.26 r
+  u_mac/g_cla_u_add/u_hi/U23/QN (NAND2X1)                 0.05 &     3.31 f
+  u_mac/g_cla_u_add/u_hi/U77/QN (NAND2X1)                 0.06 &     3.37 r
+  u_mac/g_cla_u_add/u_hi/U79/QN (NAND2X2)                 0.04 &     3.41 f
+  u_mac/g_cla_u_add/u_hi/U18/QN (AOI21X1)                 0.17 &     3.58 r
+  u_mac/g_cla_u_add/u_hi/U26/Q (OA22X1)                   0.10 &     3.68 r
+  u_mac/g_cla_u_add/u_hi/U135/Q (XOR2X1)                  0.10 &     3.78 r
+  u_mac/g_cla_u_add/u_hi/sum[14] (cla_1)                  0.00       3.78 r
+  u_mac/g_cla_u_add/sum[30] (cla32)                       0.00       3.78 r
+  u_mac/U37/Q (AO22X1)                                    0.10 &     3.89 r
+  u_mac/acc_reg_30_/D (DFFX1)                             0.00 &     3.89 r
+  data arrival time                                                  3.89
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (propagated)                        0.01       4.01
+  u_mac/acc_reg_30_/CLK (DFFX1)                           0.00       4.01 r
+  library setup time                                     -0.11       3.90
+  data required time                                                 3.90
+  --------------------------------------------------------------------------
+  data required time                                                 3.90
+  data arrival time                                                 -3.89
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+1

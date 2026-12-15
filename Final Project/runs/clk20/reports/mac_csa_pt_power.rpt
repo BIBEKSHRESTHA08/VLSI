@@ -1,0 +1,32 @@
+****************************************
+Report : Averaged Power
+Design : mac_csa
+Version: X-2025.06
+Date   : Tue Nov 24 01:53:18 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           4.040e-05    0.0000    0.0000 4.040e-05 ( 0.92%)  i
+register                2.476e-05 2.697e-05 2.778e-05 7.951e-05 ( 1.81%)  
+combinational           3.097e-03 8.067e-04 3.634e-04 4.267e-03 (97.27%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 8.336e-04   (19.00%)
+  Cell Internal Power  = 3.162e-03   (72.08%)
+  Cell Leakage Power   = 3.912e-04   ( 8.92%)
+                         ---------
+Total Power            = 4.387e-03  (100.00%)
+
+1

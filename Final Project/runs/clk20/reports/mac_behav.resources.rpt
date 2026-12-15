@@ -1,0 +1,39 @@
+ 
+****************************************
+Report : resources
+Design : mac_behav
+Version: X-2025.06-SP1
+Date   : Mon Nov 23 21:11:39 2026
+****************************************
+
+
+No resource sharing information to report.
+
+No implementations to report
+ 
+****************************************
+Design : mac_top_TYPE0
+****************************************
+Resource Sharing Report for design mac_top_TYPE0 in file ./src/mac_top.sv
+
+===============================================================================
+|          |              |            | Contained     |                      |
+| Resource | Module       | Parameters | Resources     | Contained Operations |
+===============================================================================
+| r1091    | DW_mult_uns  | a_width=16 |               | mult_26              |
+|          |              | b_width=16 |               |                      |
+| r1093    | DW01_add     | width=32   |               | add_26               |
+===============================================================================
+
+
+Implementation Report
+===============================================================================
+|                    |                  | Current            | Set            |
+| Cell               | Module           | Implementation     | Implementation |
+===============================================================================
+| add_26             | DW01_add         | rpl                |                |
+| mult_26            | DW_mult_uns      | apparch (area)     |                |
+|                    |                  | mult_arch: and     |                |
+===============================================================================
+
+1

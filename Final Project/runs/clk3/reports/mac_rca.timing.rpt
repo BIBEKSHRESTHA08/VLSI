@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mac_rca
+Version: X-2025.06-SP1
+Date   : Tue Nov 24 02:14:53 2026
+****************************************
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_mac/a_r_reg[8]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/acc_reg[31]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  mac_rca            35000                 saed90nm_typ_ht
+  mac_top_TYPE1      35000                 saed90nm_typ_ht
+  mac_top_TYPE1_DW_mult_uns_1
+                     16000                 saed90nm_typ_ht
+  rca_N32            8000                  saed90nm_typ_ht
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_mac/a_r_reg[8]/CLK (DFFX1)                            0.00       0.00 r
+  u_mac/a_r_reg[8]/Q (DFFX1)                              0.30       0.30 f
+  u_mac/mult_30/a[8] (mac_top_TYPE1_DW_mult_uns_1)        0.00       0.30 f
+  u_mac/mult_30/U1107/ZN (INVX0)                          0.10       0.40 r
+  u_mac/mult_30/U902/ZN (INVX0)                           0.08       0.48 f
+  u_mac/mult_30/U1032/Q (AND2X1)                          0.15       0.63 f
+  u_mac/mult_30/U437/S (FADDX1)                           0.40       1.03 f
+  u_mac/mult_30/U1389/QN (NAND2X0)                        0.14       1.17 r
+  u_mac/mult_30/U1187/QN (NAND3X0)                        0.12       1.29 f
+  u_mac/mult_30/U1780/Q (XOR2X1)                          0.20       1.49 f
+  u_mac/mult_30/U1781/Q (XOR2X1)                          0.20       1.69 f
+  u_mac/mult_30/U2436/QN (NAND2X0)                        0.11       1.81 r
+  u_mac/mult_30/U2437/QN (NAND3X0)                        0.12       1.92 f
+  u_mac/mult_30/U1430/Q (XOR2X1)                          0.20       2.13 f
+  u_mac/mult_30/U1431/Q (XOR2X1)                          0.19       2.32 r
+  u_mac/mult_30/U1798/QN (NOR2X0)                         0.11       2.43 f
+  u_mac/mult_30/U177/QN (OAI21X1)                         0.21       2.63 r
+  u_mac/mult_30/U175/QN (AOI21X1)                         0.16       2.79 f
+  u_mac/mult_30/U2342/Q (OA21X1)                          0.14       2.93 f
+  u_mac/mult_30/U2073/Q (OA21X1)                          0.17       3.10 f
+  u_mac/mult_30/U2045/Q (XOR2X1)                          0.20       3.30 f
+  u_mac/mult_30/product[20] (mac_top_TYPE1_DW_mult_uns_1)
+                                                          0.00       3.30 f
+  u_mac/g_rca.u_add/b[20] (rca_N32)                       0.00       3.30 f
+  u_mac/g_rca.u_add/U83/Q (XNOR2X1)                       0.23       3.52 f
+  u_mac/g_rca.u_add/U73/Q (AO221X1)                       0.24       3.76 f
+  u_mac/g_rca.u_add/U72/Q (AO21X1)                        0.13       3.89 f
+  u_mac/g_rca.u_add/U70/Q (AND2X1)                        0.13       4.02 f
+  u_mac/g_rca.u_add/U71/QN (NOR2X0)                       0.10       4.12 r
+  u_mac/g_rca.u_add/U115/QN (NAND3X0)                     0.10       4.22 f
+  u_mac/g_rca.u_add/U112/QN (NAND3X0)                     0.12       4.34 r
+  u_mac/g_rca.u_add/U65/Q (XOR3X1)                        0.19       4.53 r
+  u_mac/g_rca.u_add/sum[31] (rca_N32)                     0.00       4.53 r
+  u_mac/U4/Q (AO22X1)                                     0.14       4.67 r
+  u_mac/acc_reg[31]/D (DFFX1)                             0.03       4.70 r
+  data arrival time                                                  4.70
+
+  clock clk (rise edge)                                   3.00       3.00
+  clock network delay (ideal)                             0.00       3.00
+  u_mac/acc_reg[31]/CLK (DFFX1)                           0.00       3.00 r
+  library setup time                                     -0.12       2.88
+  data required time                                                 2.88
+  --------------------------------------------------------------------------
+  data required time                                                 2.88
+  data arrival time                                                 -4.70
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -1.82
+
+
+1

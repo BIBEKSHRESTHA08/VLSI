@@ -1,0 +1,599 @@
+Command: vcs -full64 -sverilog -timescale=1ns/1ps +define+DUT=mac_behav +nospecify \
++notimingcheck -v /h2/milenka/snps_design_flow_tutorial/tetramax/pre_lay/ref/models/saed90nm.v \
+output/mac_behav.v tb/mac_tb.sv -top mac_tb -o build/simv_gate_behav -l sim/compile_gate_behav.log \
+
+                         Chronologic VCS (TM)
+        Version X-2025.06-1_Full64 -- Mon Nov 23 21:08:38 2026
+
+                    Copyright (c) 1991 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Parsing design file 'output/mac_behav.v'
+Parsing design file 'tb/mac_tb.sv'
+Parsing library file '/h2/milenka/snps_design_flow_tutorial/tetramax/pre_lay/ref/models/saed90nm.v'
+Top Level Modules:
+       mac_tb
+TimeScale is 1 ps / 1 ps
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 618
+mac_top_TYPE0_DW01_add_0, "FADDX1 U1_31( .A (A[31]),  .B (B[31]),  .CI (carry[31]),  .S (SUM[31]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 700
+mac_top_TYPE0, "DFFX1 clr_r_reg( .D (N37),  .CLK (clk),  .Q (clr_r));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 701
+mac_top_TYPE0, "DFFX1 a_r_reg_15_( .D (N19),  .CLK (clk),  .Q (a_r[15]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 702
+mac_top_TYPE0, "DFFX1 a_r_reg_14_( .D (N18),  .CLK (clk),  .Q (a_r[14]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 703
+mac_top_TYPE0, "DFFX1 a_r_reg_13_( .D (N17),  .CLK (clk),  .Q (a_r[13]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 704
+mac_top_TYPE0, "DFFX1 a_r_reg_12_( .D (N16),  .CLK (clk),  .Q (a_r[12]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 705
+mac_top_TYPE0, "DFFX1 a_r_reg_11_( .D (N15),  .CLK (clk),  .Q (a_r[11]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 706
+mac_top_TYPE0, "DFFX1 a_r_reg_10_( .D (N14),  .CLK (clk),  .Q (a_r[10]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 707
+mac_top_TYPE0, "DFFX1 a_r_reg_9_( .D (N13),  .CLK (clk),  .Q (a_r[9]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 708
+mac_top_TYPE0, "DFFX1 a_r_reg_8_( .D (N12),  .CLK (clk),  .Q (a_r[8]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 709
+mac_top_TYPE0, "DFFX1 a_r_reg_7_( .D (N11),  .CLK (clk),  .Q (a_r[7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 710
+mac_top_TYPE0, "DFFX1 a_r_reg_6_( .D (N10),  .CLK (clk),  .Q (a_r[6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 711
+mac_top_TYPE0, "DFFX1 a_r_reg_5_( .D (N9),  .CLK (clk),  .Q (a_r[5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 712
+mac_top_TYPE0, "DFFX1 a_r_reg_4_( .D (N8),  .CLK (clk),  .Q (a_r[4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 713
+mac_top_TYPE0, "DFFX1 a_r_reg_3_( .D (N7),  .CLK (clk),  .Q (a_r[3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 714
+mac_top_TYPE0, "DFFX1 a_r_reg_2_( .D (N6),  .CLK (clk),  .Q (a_r[2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 715
+mac_top_TYPE0, "DFFX1 a_r_reg_1_( .D (N5),  .CLK (clk),  .Q (a_r[1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 716
+mac_top_TYPE0, "DFFX1 a_r_reg_0_( .D (N4),  .CLK (clk),  .Q (a_r[0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 717
+mac_top_TYPE0, "DFFX1 b_r_reg_15_( .D (N35),  .CLK (clk),  .Q (b_r[15]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 718
+mac_top_TYPE0, "DFFX1 b_r_reg_14_( .D (N34),  .CLK (clk),  .Q (b_r[14]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 719
+mac_top_TYPE0, "DFFX1 b_r_reg_13_( .D (N33),  .CLK (clk),  .Q (b_r[13]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 720
+mac_top_TYPE0, "DFFX1 b_r_reg_12_( .D (N32),  .CLK (clk),  .Q (b_r[12]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 721
+mac_top_TYPE0, "DFFX1 b_r_reg_11_( .D (N31),  .CLK (clk),  .Q (b_r[11]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 722
+mac_top_TYPE0, "DFFX1 b_r_reg_10_( .D (N30),  .CLK (clk),  .Q (b_r[10]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 723
+mac_top_TYPE0, "DFFX1 b_r_reg_9_( .D (N29),  .CLK (clk),  .Q (b_r[9]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 724
+mac_top_TYPE0, "DFFX1 b_r_reg_8_( .D (N28),  .CLK (clk),  .Q (b_r[8]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 725
+mac_top_TYPE0, "DFFX1 b_r_reg_7_( .D (N27),  .CLK (clk),  .Q (b_r[7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 726
+mac_top_TYPE0, "DFFX1 b_r_reg_6_( .D (N26),  .CLK (clk),  .Q (b_r[6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 727
+mac_top_TYPE0, "DFFX1 b_r_reg_5_( .D (N25),  .CLK (clk),  .Q (b_r[5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 728
+mac_top_TYPE0, "DFFX1 b_r_reg_4_( .D (N24),  .CLK (clk),  .Q (b_r[4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 729
+mac_top_TYPE0, "DFFX1 b_r_reg_3_( .D (N23),  .CLK (clk),  .Q (b_r[3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 730
+mac_top_TYPE0, "DFFX1 b_r_reg_2_( .D (N22),  .CLK (clk),  .Q (b_r[2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 731
+mac_top_TYPE0, "DFFX1 b_r_reg_1_( .D (N21),  .CLK (clk),  .Q (b_r[1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 732
+mac_top_TYPE0, "DFFX1 b_r_reg_0_( .D (N20),  .CLK (clk),  .Q (b_r[0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 733
+mac_top_TYPE0, "DFFX1 en_r_reg( .D (N36),  .CLK (clk),  .QN (n2));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 734
+mac_top_TYPE0, "DFFX1 acc_reg_31_( .D (n37),  .CLK (clk),  .Q (acc[31]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 735
+mac_top_TYPE0, "DFFX1 acc_reg_30_( .D (n36),  .CLK (clk),  .Q (acc[30]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 736
+mac_top_TYPE0, "DFFX1 acc_reg_29_( .D (n35),  .CLK (clk),  .Q (acc[29]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 737
+mac_top_TYPE0, "DFFX1 acc_reg_28_( .D (n34),  .CLK (clk),  .Q (acc[28]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 738
+mac_top_TYPE0, "DFFX1 acc_reg_27_( .D (n33),  .CLK (clk),  .Q (acc[27]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 739
+mac_top_TYPE0, "DFFX1 acc_reg_26_( .D (n32),  .CLK (clk),  .Q (acc[26]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 740
+mac_top_TYPE0, "DFFX1 acc_reg_25_( .D (n31),  .CLK (clk),  .Q (acc[25]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 741
+mac_top_TYPE0, "DFFX1 acc_reg_24_( .D (n30),  .CLK (clk),  .Q (acc[24]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 742
+mac_top_TYPE0, "DFFX1 acc_reg_23_( .D (n29),  .CLK (clk),  .Q (acc[23]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 743
+mac_top_TYPE0, "DFFX1 acc_reg_22_( .D (n28),  .CLK (clk),  .Q (acc[22]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 744
+mac_top_TYPE0, "DFFX1 acc_reg_21_( .D (n27),  .CLK (clk),  .Q (acc[21]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 745
+mac_top_TYPE0, "DFFX1 acc_reg_20_( .D (n26),  .CLK (clk),  .Q (acc[20]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 746
+mac_top_TYPE0, "DFFX1 acc_reg_19_( .D (n25),  .CLK (clk),  .Q (acc[19]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 747
+mac_top_TYPE0, "DFFX1 acc_reg_18_( .D (n24),  .CLK (clk),  .Q (acc[18]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 748
+mac_top_TYPE0, "DFFX1 acc_reg_17_( .D (n23),  .CLK (clk),  .Q (acc[17]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 749
+mac_top_TYPE0, "DFFX1 acc_reg_16_( .D (n22),  .CLK (clk),  .Q (acc[16]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 750
+mac_top_TYPE0, "DFFX1 acc_reg_15_( .D (n21),  .CLK (clk),  .Q (acc[15]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 751
+mac_top_TYPE0, "DFFX1 acc_reg_14_( .D (n20),  .CLK (clk),  .Q (acc[14]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 752
+mac_top_TYPE0, "DFFX1 acc_reg_13_( .D (n19),  .CLK (clk),  .Q (acc[13]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 753
+mac_top_TYPE0, "DFFX1 acc_reg_12_( .D (n18),  .CLK (clk),  .Q (acc[12]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 754
+mac_top_TYPE0, "DFFX1 acc_reg_11_( .D (n17),  .CLK (clk),  .Q (acc[11]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 755
+mac_top_TYPE0, "DFFX1 acc_reg_10_( .D (n16),  .CLK (clk),  .Q (acc[10]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 756
+mac_top_TYPE0, "DFFX1 acc_reg_9_( .D (n15),  .CLK (clk),  .Q (acc[9]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 757
+mac_top_TYPE0, "DFFX1 acc_reg_8_( .D (n14),  .CLK (clk),  .Q (acc[8]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 758
+mac_top_TYPE0, "DFFX1 acc_reg_7_( .D (n13),  .CLK (clk),  .Q (acc[7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 759
+mac_top_TYPE0, "DFFX1 acc_reg_6_( .D (n12),  .CLK (clk),  .Q (acc[6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 760
+mac_top_TYPE0, "DFFX1 acc_reg_5_( .D (n11),  .CLK (clk),  .Q (acc[5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 761
+mac_top_TYPE0, "DFFX1 acc_reg_4_( .D (n10),  .CLK (clk),  .Q (acc[4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 762
+mac_top_TYPE0, "DFFX1 acc_reg_3_( .D (n9),  .CLK (clk),  .Q (acc[3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 763
+mac_top_TYPE0, "DFFX1 acc_reg_2_( .D (n8),  .CLK (clk),  .Q (acc[2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 764
+mac_top_TYPE0, "DFFX1 acc_reg_1_( .D (n7),  .CLK (clk),  .Q (acc[1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 765
+mac_top_TYPE0, "DFFX1 acc_reg_0_( .D (n6),  .CLK (clk),  .Q (acc[0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+output/mac_behav.v, 844
+mac_top_TYPE0, "mac_top_TYPE0_DW01_add_0 add_26( .A (acc),  .B ({N69, N68, N67, N66, N65, N64, N63, N62, N61, N60, N59, N58, N57, N56, N55, N54, N53, N52, N51, N50, N49, N48, N47, N46, N45, N44, N43, N42, N41, N40, N39, N38}),  .CI (1'b0),  .SUM (acc_next));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+Starting vcs inline pass...
+10 modules and 3 UDPs read.
+recompiling module mac_tb
+recompiling module AND2X1
+recompiling module AO22X1
+recompiling module DFFX1
+recompiling module FADDX1
+recompiling module HADDX1
+recompiling module INVX0
+recompiling module NBUFFX2
+recompiling module NOR2X0
+recompiling module NOR3X0
+All of 10 modules done
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../build/simv_gate_behav ]; then chmod a-x ../build/simv_gate_behav; fi
+g++  -o ../build/simv_gate_behav      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_gate_behav.daidir \
+-Wl,-rpath=./simv_gate_behav.daidir -Wl,-rpath=/apps/synopsys2025/vcs/X-2025.06-1/linux64/lib \
+-L/apps/synopsys2025/vcs/X-2025.06-1/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
+objs/amcQw_d.o  _1525308_archive_1.so objs/udps/Y4eyp.o objs/udps/qJW2v.o objs/udps/G2Kqc.o \
+SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
+-lvirsim -lerrorinf -lsnpsmalloc -lvfs      -lvcsnew -ldistsimclient -lsimprofile \
+-luclinative /apps/synopsys2025/vcs/X-2025.06-1/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+-lvcsucli    -Wl,-no-whole-archive          /apps/synopsys2025/vcs/X-2025.06-1/linux64/lib/vcs_save_restore_new.o \
+-ldl  -lc -lm -lpthread -ldl 
+../build/simv_gate_behav up to date
+CPU time: .274 seconds to compile + .202 seconds to elab + .138 seconds to link

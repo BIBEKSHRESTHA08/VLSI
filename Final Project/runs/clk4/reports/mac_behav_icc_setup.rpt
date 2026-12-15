@@ -1,0 +1,80 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mac_behav
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:01:09 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 125/125/125
+
+Information: Percent of Arnoldi-based delays =  9.36%
+
+  Startpoint: u_mac/b_r_reg_1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/acc_reg_30_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (propagated)                        0.01       0.01
+  u_mac/b_r_reg_1_/CLK (DFFX1)                            0.00       0.01 r
+  u_mac/b_r_reg_1_/Q (DFFX1)                              0.38       0.38 r
+  u_mac/mult_26/b[1] (mac_top_TYPE0_DW_mult_uns_2)        0.00       0.38 r
+  u_mac/mult_26/U844/ZN (INVX2)                           0.12 &     0.51 f
+  u_mac/mult_26/U2182/QN (NOR2X0)                         0.09 &     0.59 r
+  u_mac/mult_26/U419/SO (HADDX1)                          0.15 &     0.74 r
+  u_mac/mult_26/U1495/QN (NAND2X0)                        0.06 &     0.80 f
+  u_mac/mult_26/U1497/QN (NAND3X0)                        0.13 &     0.94 r
+  u_mac/mult_26/U1299/QN (NAND2X0)                        0.10 &     1.03 f
+  u_mac/mult_26/U1060/QN (NAND3X0)                        0.12 &     1.16 r
+  u_mac/mult_26/U1316/Q (XOR3X1)                          0.33 &     1.48 f
+  u_mac/mult_26/U1216/QN (NAND2X0)                        0.10 &     1.59 r
+  u_mac/mult_26/U915/QN (NAND3X0)                         0.06 &     1.65 f
+  u_mac/mult_26/U914/Q (XOR3X1)                           0.31 &     1.96 r
+  u_mac/mult_26/U1208/QN (NAND2X0)                        0.07 &     2.03 f
+  u_mac/mult_26/U151/QN (OAI21X1)                         0.19 &     2.22 r
+  u_mac/mult_26/U1204/QN (AOI21X1)                        0.15 &     2.37 f
+  u_mac/mult_26/U2202/Q (OA21X1)                          0.13 &     2.50 f
+  u_mac/mult_26/U1785/Q (OA21X1)                          0.12 &     2.62 f
+  u_mac/mult_26/U1784/Q (XOR2X1)                          0.14 &     2.76 f
+  u_mac/mult_26/product[22] (mac_top_TYPE0_DW_mult_uns_2)
+                                                          0.00       2.76 f
+  u_mac/add_26/B[22] (mac_top_TYPE0_DW01_add_2)           0.00       2.76 f
+  u_mac/add_26/U395/Q (OR2X1)                             0.09 &     2.86 f
+  u_mac/add_26/U394/QN (AOI21X1)                          0.18 &     3.03 r
+  u_mac/add_26/U387/QN (OAI21X1)                          0.15 &     3.18 f
+  u_mac/add_26/U52/QN (AOI21X1)                           0.17 &     3.36 r
+  u_mac/add_26/U353/QN (OAI21X1)                          0.13 &     3.49 f
+  u_mac/add_26/U354/Q (AO21X1)                            0.14 &     3.62 f
+  u_mac/add_26/U366/Q (XOR2X1)                            0.10 &     3.73 r
+  u_mac/add_26/SUM[30] (mac_top_TYPE0_DW01_add_2)         0.00       3.73 r
+  u_mac/U5/Q (AO22X1)                                     0.11 &     3.83 r
+  u_mac/acc_reg_30_/D (DFFX1)                             0.00 &     3.83 r
+  data arrival time                                                  3.83
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (propagated)                        0.01       4.01
+  u_mac/acc_reg_30_/CLK (DFFX1)                           0.00       4.01 r
+  library setup time                                     -0.12       3.89
+  data required time                                                 3.89
+  --------------------------------------------------------------------------
+  data required time                                                 3.89
+  data arrival time                                                 -3.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.06
+
+
+1

@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : mac_behav
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:14:30 2026
+****************************************
+
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/icc/ref/models/saed90nm_typ_ht.db)
+
+Number of ports:                           70
+Number of nets:                            70
+Number of cells:                            1
+Number of combinational cells:              0
+Number of sequential cells:                 0
+Number of macros/black boxes:               0
+Number of buf/inv:                          0
+Number of references:                       1
+
+Combinational area:              26821.324638
+Buf/Inv area:                     4421.836809
+Noncombinational area:            1802.649593
+Macro/Black Box area:                0.000000
+Net Interconnect area:            1440.283295
+
+Total cell area:                 28623.974231
+Total area:                      30064.257527
+1

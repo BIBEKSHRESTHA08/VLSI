@@ -1,0 +1,37 @@
+Info:  SVF Operation 23 (Line: 268) - ungroup.  Status: accepted
+Info:  SVF Operation 24 (Line: 273) - ungroup.  Status: accepted
+Info:  SVF Operation 25 (Line: 278) - ungroup.  Status: accepted
+Info:  SVF Operation 26 (Line: 283) - ungroup.  Status: accepted
+Info:  SVF Operation 27 (Line: 288) - ungroup.  Status: accepted
+Info:  SVF Operation 28 (Line: 293) - ungroup.  Status: accepted
+Info:  SVF Operation 29 (Line: 298) - ungroup.  Status: accepted
+Info:  SVF Operation 30 (Line: 303) - ungroup.  Status: accepted
+Info:  SVF Operation 31 (Line: 308) - ungroup.  Status: accepted
+Info:  SVF Operation 32 (Line: 313) - ungroup.  Status: accepted
+Info:  SVF Operation 33 (Line: 318) - ungroup.  Status: accepted
+Info:  SVF Operation 34 (Line: 323) - ungroup.  Status: accepted
+Info:  SVF Operation 35 (Line: 328) - ungroup.  Status: accepted
+Info:  SVF Operation 36 (Line: 333) - ungroup.  Status: accepted
+Info:  SVF Operation 37 (Line: 338) - ungroup.  Status: accepted
+Info:  SVF Operation 38 (Line: 343) - ungroup.  Status: accepted
+Info:  SVF Operation 39 (Line: 348) - ungroup.  Status: accepted
+Info:  SVF Operation 40 (Line: 353) - ungroup.  Status: accepted
+Info:  SVF Operation 41 (Line: 358) - ungroup.  Status: accepted
+Info:  SVF Operation 42 (Line: 363) - ungroup.  Status: accepted
+Info:  SVF Operation 43 (Line: 368) - ungroup.  Status: accepted
+Info:  SVF Operation 44 (Line: 373) - ungroup.  Status: accepted
+Info:  SVF Operation 45 (Line: 378) - ungroup.  Status: accepted
+Info:  SVF Operation 46 (Line: 383) - ungroup.  Status: accepted
+Info:  SVF Operation 47 (Line: 388) - ungroup.  Status: accepted
+Info:  SVF Operation 48 (Line: 393) - ungroup.  Status: accepted
+Info:  SVF Operation 49 (Line: 398) - ungroup.  Status: accepted
+Info:  SVF Operation 50 (Line: 403) - ungroup.  Status: accepted
+Info:  SVF Operation 51 (Line: 408) - ungroup.  Status: accepted
+Info:  SVF Operation 52 (Line: 413) - ungroup.  Status: accepted
+Info:  SVF Operation 53 (Line: 418) - ungroup.  Status: accepted
+Info:  guide_uniquify 56 (Line: 440)  Can't uniquify, cell 'u_mac/dp_cluster_0/mult_30' not found.
+Info:  Pre-verification of r:/WORK/mac_top_TYPE1/mult_30 SUCCEEDED.
+Info:  SVF Operation 62 (Line: 536) - ungroup.  Status: accepted
+Info:  SVF Operation 63 (Line: 541) - ungroup.  Status: accepted
+
+

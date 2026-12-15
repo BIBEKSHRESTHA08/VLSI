@@ -1,0 +1,82 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : mac_csa
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:02:14 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed90nm_typ_ht (File: /h2/milenka/snps_design_flow_tutorial/icc/ref/models/saed90nm_typ_ht.db)
+
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+mac_csa                35000             saed90nm_typ_ht
+mac_top_TYPE3          35000             saed90nm_typ_ht
+mac_red_csa            35000             saed90nm_typ_ht
+pp_gen                 8000              saed90nm_typ_ht
+cla32                  8000              saed90nm_typ_ht
+csa32_1                8000              saed90nm_typ_ht
+csa32_2                8000              saed90nm_typ_ht
+csa32_3                8000              saed90nm_typ_ht
+csa32_4                8000              saed90nm_typ_ht
+csa32_5                8000              saed90nm_typ_ht
+csa32_6                8000              saed90nm_typ_ht
+csa32_7                8000              saed90nm_typ_ht
+csa32_8                8000              saed90nm_typ_ht
+csa32_9                8000              saed90nm_typ_ht
+csa32_10               8000              saed90nm_typ_ht
+csa32_11               8000              saed90nm_typ_ht
+csa32_12               8000              saed90nm_typ_ht
+csa32_13               8000              saed90nm_typ_ht
+csa32_14               8000              saed90nm_typ_ht
+csa32_0                8000              saed90nm_typ_ht
+cla_1                  8000              saed90nm_typ_ht
+cla_0                  8000              saed90nm_typ_ht
+
+
+Global Operating Voltage = 1.2  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =   1.0987 mW   (78%)
+  Net Switching Power  = 308.5220 uW   (22%)
+                         ---------
+Total Dynamic Power    =   1.4072 mW  (100%)
+
+Cell Leakage Power     = 422.7334 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network     20.6687            0.0000            0.0000           20.6687  (   1.13%)  i
+register       -5.5184e+00           21.0782        2.8510e+07           44.0694 (   2.41%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational  1.0836e+03          287.4434        3.9422e+08        1.7652e+03  (  96.46%)
+--------------------------------------------------------------------------------------------------
+Total          1.0987e+03 uW       308.5216 uW     4.2273e+08 pW     1.8300e+03 uW
+1

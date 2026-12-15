@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : resources
+Design : mac_rca
+Version: X-2025.06-SP1
+Date   : Tue Nov 24 02:14:53 2026
+****************************************
+
+
+No resource sharing information to report.
+
+No implementations to report
+ 
+****************************************
+Design : mac_top_TYPE1
+****************************************
+Resource Sharing Report for design mac_top_TYPE1 in file ./src/mac_top.sv
+
+===============================================================================
+|          |              |            | Contained     |                      |
+| Resource | Module       | Parameters | Resources     | Contained Operations |
+===============================================================================
+| r1082    | DW_mult_uns  | a_width=16 |               | mult_30              |
+|          |              | b_width=16 |               |                      |
+===============================================================================
+
+
+Implementation Report
+===============================================================================
+|                    |                  | Current            | Set            |
+| Cell               | Module           | Implementation     | Implementation |
+===============================================================================
+| mult_30            | DW_mult_uns      | pparch (area,speed)                 |
+|                    |                  | mult_arch: and     |                |
+===============================================================================
+
+
+No resource sharing information to report.
+ 
+****************************************
+Design : rca_N32
+****************************************
+
+No implementations to report
+1

@@ -1,0 +1,50 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : mac_rca
+Version: V-2023.12-SP5
+Date   : Tue Nov 24 02:01:30 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: TYPICAL   Library: saed90nm_typ_ht
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 125/125/125
+
+Information: Percent of Arnoldi-based delays = 11.15%
+
+  Startpoint: b[13] (input port clocked by clk)
+  Endpoint: u_mac/b_r_reg_13_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  input external delay                     0.00       0.00 f
+  b[13] (in)                               0.00 @     0.00 f
+  u_mac/b[13] (mac_top_TYPE1)              0.00       0.00 f
+  u_mac/b_r_reg_13_/D (DFFSSRX1)           0.00 @     0.00 f
+  data arrival time                                   0.00
+
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (propagated)         0.01       0.01
+  u_mac/b_r_reg_13_/CLK (DFFSSRX1)         0.00       0.01 r
+  library hold time                       -0.07      -0.06
+  data required time                                 -0.06
+  -----------------------------------------------------------
+  data required time                                 -0.06
+  data arrival time                                   0.00
+  -----------------------------------------------------------
+  slack (MET)                                         0.06
+
+
+1

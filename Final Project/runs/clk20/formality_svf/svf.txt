@@ -1,0 +1,552 @@
+
+
+##################################################################################
+# Copyright 2002-2026 Synopsys, Inc.  All rights reserved.
+# This Synopsys product and all associated documentation and files are
+# proprietary to Synopsys, Inc. and may only be used pursuant to the terms
+# and conditions of a written license agreement with Synopsys, Inc. All other
+# use, reproduction, modification, or distribution of the Synopsys product or
+# the associated documentation or files is strictly prohibited.
+##################################################################################
+
+
+## SVF file read: /home/bs0207/vlsi_project/runs/clk20/output/mac_rca.svf
+
+guide \
+  -tool { Design Compiler } \
+  -version { X-2025.06-SP1 built Jul 15, 2025 } \
+  -SVF { 21.230 } \
+  -timestamp { Mon Nov 23 21:11:42 2026 } 
+
+## Operation Id: 1
+guide_environment \
+  { { dc_product_version X-2025.06-SP1 } \
+    { dc_product_build_date { Jul 15, 2025 } } \
+    { bus_dimension_separator_style ][ } \
+    { bus_extraction_style %s\[%d:%d\] } \
+    { bus_multiple_separator_style , } \
+    { bus_naming_style %s[%d] } \
+    { bus_range_separator_style : } \
+    { dc_allow_rtl_pg false } \
+    { hdlin_allow_4state_parameters TRUE } \
+    { hdlin_unified_rtl_read FALSE } \
+    { hdlin_enable_hier_naming FALSE } \
+    { hdlin_enable_upf_compatible_naming FALSE } \
+    { hdlin_vhdl_preserve_case FALSE } \
+    { hdlin_generate_naming_style %s_%d } \
+    { hdlin_generate_separator_style _ } \
+    { hdlin_infer_enumerated_types FALSE } \
+    { hdlin_interface_port_downto FALSE } \
+    { hdlin_optimize_enum_types FALSE } \
+    { hdlin_preserve_sequential none } \
+    { hdlin_sverilog_std 2017 } \
+    { hdlin_sv_packages dont_chain } \
+    { hdlin_sv_union_member_naming FALSE } \
+    { hdlin_vhdl_std 2008 } \
+    { hdlin_vrlg_std 2005 } \
+    { hdlin_v2005_replication_semantics TRUE } \
+    { hdlin_while_loop_iterations 4096 } \
+    { hdlin_enable_verilog_configurations_canonical TRUE } \
+    { hdlin_enable_verilog_configurations_array_n_block TRUE } \
+    { hdlin_enable_persistent_macros FALSE } \
+    { hdlin_persistent_macros_filename syn_auto_generated_macro_file.sv } \
+    { link_portname_allow_period_to_match_underscore false } \
+    { link_portname_allow_square_bracket_to_match_underscore false } \
+    { port_complement_naming_style %s_BAR } \
+    { simplified_verification_mode FALSE } \
+    { template_naming_style %s_%p } \
+    { template_parameter_style %s%d } \
+    { template_separator_style _ } \
+    { upf_iso_filter_elements_with_applies_to ENABLE } \
+    { upf_isols_allow_instances_in_elements true } \
+    { link_library { * saed90nm_typ_ht.db dw_foundation.sldb } } \
+    { target_library saed90nm_typ_ht.db } \
+    { search_path { . /apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn /apps/synopsys2025/syn/X-2025.06-SP1/dw/syn_ver /apps/synopsys2025/syn/X-2025.06-SP1/dw/sim_ver . /h2/milenka/snps_design_flow_tutorial/dc/ref/models } } \
+    { hdlin_fmsvf_enable_div_by_pow2 true } \
+    { synopsys_root /apps/synopsys2025/syn/X-2025.06-SP1 } \
+    { cwd /home/bs0207/vlsi_project } \
+    { define_design_lib { -path work_mac_rca WORK } } \
+    { analyze { -format sverilog -library WORK \{ src/full_adder.sv src/rca.sv src/lcu4.sv src/cla4.sv src/cla.sv src/cla32.sv src/pp_gen.sv src/mac_top.sv src/mac_tops.sv src/csa32.sv src/mac_red_csa.sv \} } } \
+    { compile_seqmap_propagate_high_effort true } } 
+
+## Operation Id: 2
+guide_mark \
+  -type { svfMarkTypeBegin } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 3
+guide_file_info \
+  -file { ./src/mac_tops.sv } \
+  -cksum_file { Svf1/checksums/43821_70394278f960f23bec52dfc7b728ff7e.cksum } \
+  -language { svfFileInfoLangVerilog } \
+  -nameID { 43821 } \
+  -cksum { 70394278f960f23bec52dfc7b728ff7e } \
+  -version { 21.230 } 
+
+## Operation Id: 4
+guide_file_info \
+  -file { ./src/mac_top.sv } \
+  -cksum_file { Svf1/checksums/29495_0b6c502924f296dd82f17dd9a21f4137.cksum } \
+  -language { svfFileInfoLangVerilog } \
+  -nameID { 29495 } \
+  -cksum { 0b6c502924f296dd82f17dd9a21f4137 } \
+  -version { 21.230 } 
+
+## Operation Id: 5
+guide_mark \
+  -type { svfMarkTypeEnd } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 6
+guide_mark \
+  -type { svfMarkTypeBegin } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 7
+guide_instance_map \
+  -design { mac_rca } \
+  -instance { u_mac } \
+  -linked { mac_top_TYPE1 } 
+
+## Operation Id: 8
+guide_file_info \
+  -file { ./src/lcu4.sv } \
+  -cksum_file { Svf1/checksums/36232_7257927fef78c23d0e61ad9689bfe891.cksum } \
+  -language { svfFileInfoLangVerilog } \
+  -nameID { 36232 } \
+  -cksum { 7257927fef78c23d0e61ad9689bfe891 } \
+  -version { 21.230 } 
+
+## Operation Id: 9
+guide_file_info \
+  -file { ./src/rca.sv } \
+  -cksum_file { Svf1/checksums/41457_2d1859a7b5065b8a9fe03273ff684ad4.cksum } \
+  -language { svfFileInfoLangVerilog } \
+  -nameID { 41457 } \
+  -cksum { 2d1859a7b5065b8a9fe03273ff684ad4 } \
+  -version { 21.230 } 
+
+## Operation Id: 10
+guide_mark \
+  -type { svfMarkTypeEnd } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 11
+guide_mark \
+  -type { svfMarkTypeBegin } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 12
+guide_instance_map \
+  -design { mac_top_TYPE1 } \
+  -instance { g_rca.u_add } \
+  -linked { rca_N32 } 
+
+## Operation Id: 13
+guide_file_info \
+  -file { ./src/full_adder.sv } \
+  -cksum_file { Svf1/checksums/59567_f8bf746a87f2da456681079ebbd559a7.cksum } \
+  -language { svfFileInfoLangVerilog } \
+  -nameID { 59567 } \
+  -cksum { f8bf746a87f2da456681079ebbd559a7 } \
+  -version { 21.230 } 
+
+## Operation Id: 14
+guide_mark \
+  -type { svfMarkTypeEnd } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 15
+guide_mark \
+  -type { svfMarkTypeBegin } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 16
+guide_instance_map \
+  -design { rca_N32 } \
+  -instance { g_fa[0].u_fa } \
+  -linked { full_adder } 
+
+## Operation Id: 17
+guide_mark \
+  -type { svfMarkTypeEnd } \
+  -phase { svfMarkPhasePresto } 
+
+## Operation Id: 18
+guide_environment \
+  { { precompile_db_list /apps/synopsys2025/syn/X-2025.06-SP1/libraries/syn/gtech.db } } 
+
+## Operation Id: 19
+guide_environment \
+  { { elaborate { -library WORK mac_rca } } \
+    { current_design mac_rca } \
+    { compile_seqmap_propagate_high_effort true } } 
+
+## Operation Id: 20
+guide_uniquify \
+  -design { mac_rca } \
+  { { u_mac/g_rca.u_add/g_fa[0].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[1].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[2].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[3].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[4].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[5].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[6].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[7].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[8].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[9].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[10].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[11].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[12].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[13].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[14].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[15].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[16].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[17].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[18].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[19].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[20].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[21].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[22].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[23].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[24].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[25].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[26].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[27].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[28].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[29].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[30].u_fa full_adder_0 } \
+    { u_mac/g_rca.u_add/g_fa[31].u_fa full_adder_0 } } 
+
+## Operation Id: 21
+guide_transformation \
+  -design { mac_top_TYPE1 } \
+  -type { map } \
+  -input { 16 src1 } \
+  -input { 16 src2 } \
+  -output { 32 src3 } \
+  -pre_resource { { 32 } mult_30 = MULT_TC { { src1 } { src2 } { 0 } } } \
+  -pre_assign { src3 = { mult_30.out.1 } } \
+  -post_resource { { 32 } mult_30 = MULT_TC { { src1 } { src2 } { 0 } } } \
+  -post_assign { src3 = { mult_30.out.1 } } 
+
+## Operation Id: 22
+guide_uniquify \
+  -design { mac_rca } \
+  { { u_mac/g_rca.u_add/g_fa[31].u_fa full_adder_1 } \
+    { u_mac/g_rca.u_add/g_fa[30].u_fa full_adder_2 } \
+    { u_mac/g_rca.u_add/g_fa[29].u_fa full_adder_3 } \
+    { u_mac/g_rca.u_add/g_fa[28].u_fa full_adder_4 } \
+    { u_mac/g_rca.u_add/g_fa[27].u_fa full_adder_5 } \
+    { u_mac/g_rca.u_add/g_fa[26].u_fa full_adder_6 } \
+    { u_mac/g_rca.u_add/g_fa[25].u_fa full_adder_7 } \
+    { u_mac/g_rca.u_add/g_fa[24].u_fa full_adder_8 } \
+    { u_mac/g_rca.u_add/g_fa[23].u_fa full_adder_9 } \
+    { u_mac/g_rca.u_add/g_fa[22].u_fa full_adder_10 } \
+    { u_mac/g_rca.u_add/g_fa[21].u_fa full_adder_11 } \
+    { u_mac/g_rca.u_add/g_fa[20].u_fa full_adder_12 } \
+    { u_mac/g_rca.u_add/g_fa[19].u_fa full_adder_13 } \
+    { u_mac/g_rca.u_add/g_fa[18].u_fa full_adder_14 } \
+    { u_mac/g_rca.u_add/g_fa[17].u_fa full_adder_15 } \
+    { u_mac/g_rca.u_add/g_fa[16].u_fa full_adder_16 } \
+    { u_mac/g_rca.u_add/g_fa[15].u_fa full_adder_17 } \
+    { u_mac/g_rca.u_add/g_fa[14].u_fa full_adder_18 } \
+    { u_mac/g_rca.u_add/g_fa[13].u_fa full_adder_19 } \
+    { u_mac/g_rca.u_add/g_fa[12].u_fa full_adder_20 } \
+    { u_mac/g_rca.u_add/g_fa[11].u_fa full_adder_21 } \
+    { u_mac/g_rca.u_add/g_fa[10].u_fa full_adder_22 } \
+    { u_mac/g_rca.u_add/g_fa[9].u_fa full_adder_23 } \
+    { u_mac/g_rca.u_add/g_fa[8].u_fa full_adder_24 } \
+    { u_mac/g_rca.u_add/g_fa[7].u_fa full_adder_25 } \
+    { u_mac/g_rca.u_add/g_fa[6].u_fa full_adder_26 } \
+    { u_mac/g_rca.u_add/g_fa[5].u_fa full_adder_27 } \
+    { u_mac/g_rca.u_add/g_fa[4].u_fa full_adder_28 } \
+    { u_mac/g_rca.u_add/g_fa[3].u_fa full_adder_29 } \
+    { u_mac/g_rca.u_add/g_fa[2].u_fa full_adder_30 } \
+    { u_mac/g_rca.u_add/g_fa[1].u_fa full_adder_31 } } 
+
+## Operation Id: 23
+guide_ungroup \
+  -cells { g_fa[0].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 24
+guide_ungroup \
+  -cells { g_fa[31].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 25
+guide_ungroup \
+  -cells { g_fa[30].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 26
+guide_ungroup \
+  -cells { g_fa[29].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 27
+guide_ungroup \
+  -cells { g_fa[28].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 28
+guide_ungroup \
+  -cells { g_fa[27].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 29
+guide_ungroup \
+  -cells { g_fa[26].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 30
+guide_ungroup \
+  -cells { g_fa[25].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 31
+guide_ungroup \
+  -cells { g_fa[24].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 32
+guide_ungroup \
+  -cells { g_fa[23].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 33
+guide_ungroup \
+  -cells { g_fa[22].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 34
+guide_ungroup \
+  -cells { g_fa[21].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 35
+guide_ungroup \
+  -cells { g_fa[20].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 36
+guide_ungroup \
+  -cells { g_fa[19].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 37
+guide_ungroup \
+  -cells { g_fa[18].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 38
+guide_ungroup \
+  -cells { g_fa[17].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 39
+guide_ungroup \
+  -cells { g_fa[16].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 40
+guide_ungroup \
+  -cells { g_fa[15].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 41
+guide_ungroup \
+  -cells { g_fa[14].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 42
+guide_ungroup \
+  -cells { g_fa[13].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 43
+guide_ungroup \
+  -cells { g_fa[12].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 44
+guide_ungroup \
+  -cells { g_fa[11].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 45
+guide_ungroup \
+  -cells { g_fa[10].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 46
+guide_ungroup \
+  -cells { g_fa[9].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 47
+guide_ungroup \
+  -cells { g_fa[8].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 48
+guide_ungroup \
+  -cells { g_fa[7].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 49
+guide_ungroup \
+  -cells { g_fa[6].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 50
+guide_ungroup \
+  -cells { g_fa[5].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 51
+guide_ungroup \
+  -cells { g_fa[4].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 52
+guide_ungroup \
+  -cells { g_fa[3].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 53
+guide_ungroup \
+  -cells { g_fa[2].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 54
+guide_ungroup \
+  -cells { g_fa[1].u_fa } \
+  -design { rca_N32 } 
+
+## Operation Id: 55
+guide_transformation \
+  -design { mac_top_TYPE1 } \
+  -type { map } \
+  -input { 16 src19 } \
+  -input { 16 src20 } \
+  -output { 32 src21 } \
+  -pre_resource { { 32 } mult_30 = MULT_TC { { src19 } { src20 } { 0 } } } \
+  -pre_assign { src21 = { mult_30.out.1 } } \
+  -post_resource { { 32 } mult_30 = MULT_TC { { src19 } { src20 } { 0 } } } \
+  -post_assign { src21 = { mult_30.out.1 } } 
+
+## Operation Id: 56
+guide_uniquify \
+  -design { mac_rca } \
+  { { u_mac/dp_cluster_0/mult_30 mac_top_TYPE1_DW_mult_uns_0 } } 
+
+## Operation Id: 57
+guide_architecture_netlist \
+  -file { d1/netlists/dw-1 } \
+  { saed90nm_typ_ht } 
+
+## Operation Id: 58
+guide_multiplier \
+  -design { mac_rca } \
+  -instance { u_mac/mult_30 } \
+  -arch { apparch } \
+  -body { mac_top_TYPE1_DW_mult_uns_0 } 
+
+## Operation Id: 59
+guide_environment \
+  { { postcompile_db_list /h2/milenka/snps_design_flow_tutorial/dc/ref/models/saed90nm_typ_ht.db } } 
+
+## Operation Id: 60
+guide_change_names \
+  -design { mac_top_TYPE1 } \
+  { { cell a_r_reg[15] a_r_reg_15_ } \
+    { cell a_r_reg[14] a_r_reg_14_ } \
+    { cell a_r_reg[13] a_r_reg_13_ } \
+    { cell a_r_reg[12] a_r_reg_12_ } \
+    { cell a_r_reg[11] a_r_reg_11_ } \
+    { cell a_r_reg[10] a_r_reg_10_ } \
+    { cell a_r_reg[9] a_r_reg_9_ } \
+    { cell a_r_reg[8] a_r_reg_8_ } \
+    { cell a_r_reg[7] a_r_reg_7_ } \
+    { cell a_r_reg[6] a_r_reg_6_ } \
+    { cell a_r_reg[5] a_r_reg_5_ } \
+    { cell a_r_reg[4] a_r_reg_4_ } \
+    { cell a_r_reg[3] a_r_reg_3_ } \
+    { cell a_r_reg[2] a_r_reg_2_ } \
+    { cell a_r_reg[1] a_r_reg_1_ } \
+    { cell a_r_reg[0] a_r_reg_0_ } \
+    { cell b_r_reg[15] b_r_reg_15_ } \
+    { cell b_r_reg[14] b_r_reg_14_ } \
+    { cell b_r_reg[13] b_r_reg_13_ } \
+    { cell b_r_reg[12] b_r_reg_12_ } \
+    { cell b_r_reg[11] b_r_reg_11_ } \
+    { cell b_r_reg[10] b_r_reg_10_ } \
+    { cell b_r_reg[9] b_r_reg_9_ } \
+    { cell b_r_reg[8] b_r_reg_8_ } \
+    { cell b_r_reg[7] b_r_reg_7_ } \
+    { cell b_r_reg[6] b_r_reg_6_ } \
+    { cell b_r_reg[5] b_r_reg_5_ } \
+    { cell b_r_reg[4] b_r_reg_4_ } \
+    { cell b_r_reg[3] b_r_reg_3_ } \
+    { cell b_r_reg[2] b_r_reg_2_ } \
+    { cell b_r_reg[1] b_r_reg_1_ } \
+    { cell b_r_reg[0] b_r_reg_0_ } \
+    { cell acc_reg[0] acc_reg_0_ } \
+    { cell acc_reg[1] acc_reg_1_ } \
+    { cell acc_reg[2] acc_reg_2_ } \
+    { cell acc_reg[3] acc_reg_3_ } \
+    { cell acc_reg[4] acc_reg_4_ } \
+    { cell acc_reg[5] acc_reg_5_ } \
+    { cell acc_reg[6] acc_reg_6_ } \
+    { cell acc_reg[7] acc_reg_7_ } \
+    { cell acc_reg[8] acc_reg_8_ } \
+    { cell acc_reg[9] acc_reg_9_ } \
+    { cell acc_reg[10] acc_reg_10_ } \
+    { cell acc_reg[11] acc_reg_11_ } \
+    { cell acc_reg[12] acc_reg_12_ } \
+    { cell acc_reg[13] acc_reg_13_ } \
+    { cell acc_reg[14] acc_reg_14_ } \
+    { cell acc_reg[15] acc_reg_15_ } \
+    { cell acc_reg[16] acc_reg_16_ } \
+    { cell acc_reg[17] acc_reg_17_ } \
+    { cell acc_reg[18] acc_reg_18_ } \
+    { cell acc_reg[19] acc_reg_19_ } \
+    { cell acc_reg[20] acc_reg_20_ } \
+    { cell acc_reg[21] acc_reg_21_ } \
+    { cell acc_reg[22] acc_reg_22_ } \
+    { cell acc_reg[23] acc_reg_23_ } \
+    { cell acc_reg[24] acc_reg_24_ } \
+    { cell acc_reg[25] acc_reg_25_ } \
+    { cell acc_reg[26] acc_reg_26_ } \
+    { cell acc_reg[27] acc_reg_27_ } \
+    { cell acc_reg[28] acc_reg_28_ } \
+    { cell acc_reg[29] acc_reg_29_ } \
+    { cell acc_reg[30] acc_reg_30_ } \
+    { cell acc_reg[31] acc_reg_31_ } \
+    { cell g_rca.u_add g_rca_u_add } } 
+
+## Operation Id: 61
+guide_environment \
+  { { write_file { -format verilog -hierarchy -output output/mac_rca.v } } \
+    { write_file { -format ddc -hierarchy -output output/mac_rca.ddc } } \
+    { compile_seqmap_propagate_high_effort true } } 
+
+## Operation Id: 62
+guide_ungroup \
+  -cells { u_mac } \
+  -design { mac_rca } 
+
+## Operation Id: 63
+guide_ungroup \
+  -cells { u_mac/g_rca_u_add } \
+  -design { mac_rca } 
+
+## Operation Id: 64
+guide_ungroup \
+  -cells { u_mac/mult_30 } \
+  -design { mac_rca } 
+
+setup
+
